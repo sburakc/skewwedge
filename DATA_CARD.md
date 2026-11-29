@@ -1,6 +1,6 @@
-# Data card: skewwedge data archive, version 1
+# Data card: skewwedge data archive, version 1.0.1
 
-> Zenodo record: https://doi.org/10.5281/zenodo.24657623. Licence: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Citation: `CITATION.cff`.
+> Zenodo record: https://doi.org/10.5281/zenodo.24660186 (version 1.0.1; all versions: https://doi.org/10.5281/zenodo.24657622). Licence: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Citation: `CITATION.cff`.
 
 ## Summary
 
@@ -8,7 +8,7 @@ The archive holds the data of the article *Diffraction of a Skew-Incident Plane 
 A Posteriori Tests and Finite Element Verification*: the error survey of FEM-PML over 1 000 cases (600 exact cases and 400 general
 wedges with two impedance faces), its pilot run of 100 cases, the benchmark cases behind Tables 1 to 4, the validation of FEM-PML and
 of the exact library, the data of the near-field and map figures, and 48 additional general cases with low face impedance,
-0.05 ≤ |Z±|/Z0 ≤ 0.85. It has 65 files and 68.9 MB (62 data files, `MANIFEST.json`, `SHA256SUMS`, `conversion_check.json`).
+0.05 ≤ |Z±|/Z0 ≤ 0.85. It has 67 files and 69.0 MB (62 data files, `DATA_CARD.md`, `LICENSE-DATA.md`, `MANIFEST.json`, `SHA256SUMS`, `conversion_check.json`).
 
 The fields were computed with three independent methods: the exact classes (`skewwedge.exact`, mpmath), the spectral solver
 (`skewwedge.spectral`, double precision) and FEM-PML (`skewwedge.fem`, NGSolve). The code that reads and recomputes the data is the
@@ -100,7 +100,8 @@ The section numbers refer to the submitted version of the article.
 
 ## Integrity
 
-- `SHA256SUMS`: SHA-256 digest of every data file (`sha256sum -c SHA256SUMS`).
+- `SHA256SUMS`: SHA-256 digest of every other file of the archive. Run `sha256sum -c SHA256SUMS` (on macOS `shasum -a 256 -c SHA256SUMS`)
+  in the unpacked folder.
 - `MANIFEST.json`: per file the number of records, the size and the number of checked values.
 - `conversion_check.json`: the names of the data were translated from the internal names of the computation into English. Every file
   was read back and compared with its source: same structure, every number identical in type and value (6 020 579 numbers), every
@@ -113,3 +114,9 @@ The section numbers refer to the submitted version of the article.
 - The survey covers |Z±|/Z0 ≥ 0.85 for the faces of the map and 0.05 ≤ |Z±|/Z0 ≤ 0.85 in the additional set; 0 < β ≤ π/2
   (the case π − β follows by the reflection z → −z).
 - Timings and memory in the records were measured on one machine (Apple M5 Max) and depend on the load of the machine.
+
+## Versions
+
+- 1.0.1 (2026-11-29): `SHA256SUMS` no longer lists its own digest, and the file count above is corrected. The data files are
+  identical to version 1.0.
+- 1.0 (2026-11-29): first version.

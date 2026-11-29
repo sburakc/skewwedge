@@ -10,7 +10,7 @@ license: MIT
 repository-code: "https://github.com/sburakc/skewwedge"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24657623"
+    value: "10.5281/zenodo.24660186"
     description: "skewwedge data archive v1 (CC BY 4.0)"
 preferred-citation:
   type: article
