@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skewwedge"
+version = "1.0.0"
+description = "Diffraction of a skew-incident plane wave by a wedge with different face impedances: spectral solver with a posteriori tests, exact classes and FEM-PML verification"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-DATA.md"]
+authors = [{name = "Suleyman Burak Celik"}]
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "mpmath"]
+# Code: MIT. The data (separate archive, see DATA_CARD.md) are under CC BY 4.0 (LICENSE-DATA.md).
+# Tested with Python 3.13.13 and the versions in requirements.txt (macOS arm64). The source parses with the Python 3.10 grammar;
+# Python 3.10 to 3.12 were not run.
+
+[project.optional-dependencies]
+fem = ["ngsolve"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,6 @@
+# Versions of the tested environment (Python 3.13.13, macOS arm64). Install: python -m pip install -r requirements.txt
+numpy==2.5.4
+scipy==1.18.1
+mpmath==1.3.0
+# optional, for skewwedge.fem (FEM-PML solver):
+ngsolve==6.2.2608
