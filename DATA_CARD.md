@@ -91,7 +91,8 @@ The section numbers refer to the submitted version of the article.
 
 - A case of the survey is `valid` if δ_F ≤ 10⁻⁶ on the 41 points, `weak` if 10⁻⁶ < δ_F ≤ 10⁻⁴ and `out_of_scope_solver` (called
   "out of scope" in the article) otherwise. Out-of-scope cases are stored but excluded from the statistics. Version 1 has 994 valid,
-  4 weak and 2 out-of-scope cases.
+  4 weak and 2 out-of-scope cases. A case is also `out_of_scope_solver` if a computation fails or if the PML term of the
+  budget alone exceeds 10⁻⁶; this rule applies to two cases of the pilot run (constant A) and to no case of the survey.
 - The 41 points of a case are the 7 points of the plan (ρ/λ = 0.1, 0.3, 0.6, 1, 1.2, 1.6, 2; the third point lies on a face) and
   34 points on the circles ρ/λ = 0.1, 0.3, 1 and 2 with 7, 7, 13 and 7 equidistant angles that include the faces.
 

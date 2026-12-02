@@ -1,6 +1,6 @@
 # skewwedge: skew-incident plane wave on a wedge with different face impedances
 
-> Repository: https://github.com/sburakc/skewwedge. Data archive: https://doi.org/10.5281/zenodo.24660186. The Python import name is `skewwedge`.
+> Repository: https://github.com/sburakc/skewwedge. Code archive (release v1.0.1): https://doi.org/10.5281/zenodo.24734787. Data archive: https://doi.org/10.5281/zenodo.24660186. The Python import name is `skewwedge`.
 
 This repository holds the code of the accompanying article (see `CITATION.cff`):
 *Diffraction of a skew-incident plane wave by a wedge with different face impedances: a posteriori tests and finite element verification*. The data of the article (error survey of 1 000 cases, the cases of Tables 1 to 4, validation of FEM-PML and of

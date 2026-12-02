@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skewwedge"
-version = "1.0.0"
+version = "1.0.1"
 description = "Diffraction of a skew-incident plane wave by a wedge with different face impedances: spectral solver with a posteriori tests, exact classes and FEM-PML verification"
 readme = "README.md"
 license = "MIT"

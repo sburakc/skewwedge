@@ -16,4 +16,4 @@ Conventions (all modules)
   * Incident plane wave from the direction phi0: exp[j k_t rho cos(phi - phi0)] exp(-j k_z z), k_t = k sin(beta),
     k_z = k cos(beta); beta = pi/2 is normal incidence. Amplitudes e0 = E_z, h0 = Z0 H_z.
 """
-__version__ = "1.0.0"
+__version__ = "1.0.1"

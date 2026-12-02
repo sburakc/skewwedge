@@ -5,10 +5,14 @@ type: software
 authors:
   - family-names: "Celik"
     given-names: "Suleyman Burak"
-version: "1.0.0"
+version: "1.0.1"
+date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/sburakc/skewwedge"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24734787"
+    description: "skewwedge code, release v1.0.1 (MIT)"
   - type: doi
     value: "10.5281/zenodo.24660186"
     description: "skewwedge data archive v1 (CC BY 4.0)"
@@ -18,5 +22,4 @@ preferred-citation:
     - family-names: "Celik"
       given-names: "Suleyman Burak"
   title: "Diffraction of a skew-incident plane wave by a wedge with different face impedances: a posteriori tests and finite element verification"
-  journal: "Journal of Engineering Mathematics"
   status: submitted
