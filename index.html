@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Polarization Control of the Field Diffracted by an Impedance Wedge Through Its Shadowed Face</title>
+<style>:root { --ink:#16202a; --soft:#46535f; --line:#c9d2da; --pale:#f3f6f8; --blue:#0b4f92; --good:#17653a; --warn:#7a4d00; --bad:#a3161a; }
+* { box-sizing:border-box }
+html { font-size:19px; -webkit-text-size-adjust:100% }
+body { margin:0 auto; max-width:1340px; padding:0 22px 40px; color:var(--ink); background:#fff; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.45 }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.22; margin:0 }
+h1 { font-size:1.7rem; max-width:34em; text-wrap:balance } h2 { font-size:1.4rem } h3 { font-size:1.12rem; margin-top:26px }
+p { margin:8px 0 } .help { color:var(--soft); font-size:18px; margin:4px 0 0 }
+.top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:14px }
+.kicker { color:var(--blue); font-weight:600; margin:0 } .author { color:var(--soft); margin:4px 0 0 } #intro { max-width:52em }
+sub { font-size:.74em; line-height:0; vertical-align:-.28em; font-weight:700 }
+.skip { position:absolute; left:-999px } .skip:focus { left:10px; top:10px; background:#fff; padding:10px; z-index:9 }
+button { font:inherit; color:var(--ink); background:#fff; border:2px solid #7b8a97; border-radius:8px; min-height:50px; padding:8px 16px; cursor:pointer }
+button:hover { border-color:var(--blue) } button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible { outline:4px solid #f0a202; outline-offset:2px }
+#answer:focus,#check:focus { outline:none }
+button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:#fff } button:disabled { opacity:.45; cursor:default }
+.big { min-height:58px; padding:10px 24px; font-weight:600 } .main { background:var(--blue); border-color:var(--blue); color:#fff } .main:hover { background:#083c70 }
+.bar { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 18px }
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 44px; border-top:1px solid var(--line); padding-top:22px }
+.step { margin-bottom:30px } .step h2 { display:flex; gap:12px; align-items:center } .num { display:inline-grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--ink); color:#fff; font:600 20px/1 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; flex:none }
+.control { margin-top:12px } .label { font-weight:600; margin:0 0 6px } .options { display:flex; flex-wrap:wrap; gap:10px } .options button { min-width:84px } .options small { display:block; font-size:18px; opacity:.86; line-height:1.15 }
+.stepper { display:flex; flex-wrap:wrap; align-items:center; gap:10px } .stepper .pm { width:64px; min-height:58px; font-size:32px; line-height:1; padding:0 } .stepper output { min-width:92px; text-align:center; font-size:1.55rem; font-weight:700; font-variant-numeric:tabular-nums }
+details { margin-top:14px } summary { cursor:pointer; color:var(--blue); font-weight:600; min-height:44px; display:flex; align-items:center } summary::before { content:"+"; font-size:26px; width:26px } details[open] summary::before { content:"\2212" }
+.field { display:grid; grid-template-columns:1fr 130px; gap:10px; align-items:center; margin:8px 0 } input { font:inherit; min-height:50px; width:100%; border:2px solid #7b8a97; border-radius:8px; padding:6px 10px } .field.wrong input { border-color:var(--bad) }
+.alert,.error { color:var(--bad); font-weight:600 } .alert { border:2px solid var(--bad); border-radius:8px; padding:14px }
+#sentence { font-weight:600; font-size:1.3rem; line-height:1.32; border-left:7px solid var(--good); padding:4px 0 4px 16px; margin:12px 0; min-height:3.6em; display:flex; align-items:center }
+.none #sentence { border-color:var(--warn) } .unsure #sentence { border-color:var(--bad); color:var(--bad) } #note:empty,#confirm:empty { display:none } #note { font-weight:600; color:var(--warn) }
+#actions { display:flex; flex-direction:column; gap:10px; align-items:flex-start } #actions button { border-color:var(--blue); color:var(--blue); font-weight:600; text-align:left }
+#cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 24px; margin-top:14px } .card.wide { grid-column:1/-1 } .card { border-top:2px solid var(--ink); padding-top:8px }
+.card .label { margin:0; color:var(--soft) } .value { font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums; margin:2px 0 } .wide .value { font-size:1.9rem } .card .sub { margin:0 } 
+#confirm { color:var(--good); font-weight:600; margin-top:16px } #busy { color:var(--soft) } .stale #cards,.stale #ellipses,.stale #curve { opacity:.45 }
+#ellipses { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px } #ellipses figure { margin:0; text-align:center } #ellipses figcaption { font-weight:600 } svg { display:block; max-width:100%; user-select:none; -webkit-user-select:none } svg text { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif }
+#legend,.keys { display:flex; flex-wrap:wrap; gap:4px 22px; margin:6px 0 } #legend span,.keys span { display:inline-flex; align-items:center; gap:8px } #legend i,.keys i { width:34px; border-top:4px solid } #legend i.dash,.keys i.dash { border-top-style:dashed }
+#check { border-top:1px solid var(--line); margin-top:34px; padding-top:22px } #progress { height:18px; border:2px solid var(--ink); border-radius:9px; overflow:hidden; max-width:640px } #progressBar { height:100%; width:0; background:var(--blue) }
+#summary { font-weight:700; font-size:1.2rem } #summary.good { color:var(--good) } #summary.bad { color:var(--bad) }
+.scroll { overflow-x:auto } table { border-collapse:collapse; width:100%; margin-top:10px; font-size:18px } th,td { text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-bottom:1px solid var(--line) } thead th { border-bottom:2px solid var(--ink); vertical-align:bottom }
+td b { font-size:20px; font-variant-numeric:tabular-nums; white-space:nowrap } td span { display:block; color:var(--soft); font-variant-numeric:tabular-nums } td.no { background:#fdecec } td span.no { color:var(--bad) } td .mark { display:inline; font-weight:700 } td .mark.ok { color:var(--good) } td .mark.no { color:var(--bad) } .link { border:0; min-height:44px; padding:4px 0; color:var(--blue); text-decoration:underline; text-align:left; background:none }
+footer { border-top:1px solid var(--line); margin-top:34px; color:var(--soft) } dialog { border:2px solid var(--ink); border-radius:12px; padding:26px; max-width:560px } dialog::backdrop { background:rgba(15,25,35,.55) } dialog button { width:100%; margin-top:16px } #sheet { display:none }
+.narrow { display:none }
+#strip { display:none }
+@media (max-width:960px) { #strip:not([hidden]) { display:block; position:fixed; left:0; right:0; bottom:0; width:100%; border:0; border-radius:0; border-top:3px solid var(--good); background:#fff; box-shadow:0 -4px 14px rgba(15,25,35,.16); font-weight:600; text-align:left; padding:10px 16px } #strip.none { border-color:var(--warn) } #strip.unsure { border-color:var(--bad) } body { padding-bottom:110px !important } main { grid-template-columns:minmax(0,1fr) } #answer { border-top:1px solid var(--line); padding-top:20px } }
+@media (max-width:720px) { .narrow { display:block } body { padding:0 16px 32px } h1 { font-size:1.25rem } #cards { grid-template-columns:1fr 1fr } #cards .card:last-child { grid-column:1/-1 } .bar .big { width:100% } .options button { flex:1 1 40% }
+  table,tbody,tr,td,th { display:block } thead { display:none } tr { border-bottom:2px solid var(--ink); padding:8px 0 } th,td { border:0; padding:5px 0 } td::before { content:attr(data-label); display:block; color:var(--soft) } }
+@media (prefers-reduced-motion:no-preference) { #progressBar { transition:width .15s } }
+@media print { @page { size:A4; margin:12mm 14mm } html { font-size:15px } body { padding:0 !important; max-width:none } body > :not(#sheet) { display:none !important } #sheet { display:block; font-size:11.5pt; line-height:1.3 } #sheet h1 { font-size:14pt; max-width:none } #sheet h2 { font-size:12pt; margin-top:3.5mm } #sheet p { margin:1mm 0 }
+  #sheet table { display:table; width:100%; font-size:11pt; margin-top:1.5mm } #sheet tbody { display:table-row-group } #sheet tr { display:table-row } #sheet td { display:table-cell; padding:.7mm 3mm .7mm 0; border-bottom:.3mm solid #c9d2da } #sheet td::before { content:none } #sheet td + td { font-weight:600 } #sheet svg { height:auto; margin:0 auto; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .pics { display:grid; grid-template-columns:1fr 1fr; gap:4mm; align-items:center } #sheet > .pics > div > svg { width:64% } #sheet > svg { width:72% } #sheet figure { margin:0; text-align:center } }
+.player { margin-top: 14px; }
+.player .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.player .play { min-width: 132px; font-weight: 700; }
+.player .pace { display: flex; align-items: center; gap: 6px; }
+.player .pace span { margin-right: 4px; }
+.player .pace button { min-width: 44px; min-height: 44px; padding: 6px 10px; }
+.player .live { margin: 10px 0 0; min-height: 3.2em; font-variant-numeric: tabular-nums; }
+@media print { .player { display: none; } }
+#map { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 22px; } #map:focus { outline: none; } #mapIntro { max-width: 52em; }
+#maps { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 10px; } #maps figure { margin: 0; } #maps figcaption { font-weight: 700; margin-bottom: 4px; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 12px; } .blank { display: inline-flex; align-items: center; gap: 8px; } .blank i { width: 26px; height: 18px; border: 1px solid #7b8a97; background: #fff; }
+#mapRead, #mapNow { min-height: 1.5em; font-variant-numeric: tabular-nums; } #mapNow, #mapSum { font-weight: 700; } #map .good { color: var(--good); } #map .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<a class="skip" href="#answer" data-t="skip"></a>
+<header>
+  <div class="top"><p class="kicker" id="kicker"></p><button id="lang" type="button"></button></div>
+  <h1 id="title"></h1><p class="author" id="author"></p><p id="intro"></p>
+  <div class="bar"><button class="big main" type="button" id="goCheck" data-t="check"></button><button class="big" type="button" id="mapGo"></button><button class="big" type="button" id="goSave" data-t="save"></button></div>
+</header>
+<noscript><p class="alert bad">This page calculates in the browser. Please switch JavaScript on.</p></noscript>
+<p class="alert bad" id="broken" hidden data-t="broken"></p>
+<main>
+  <section id="steps" aria-label="Choices"></section>
+  <section id="answer" tabindex="-1" aria-labelledby="answerTitle">
+    <h2 id="answerTitle" data-t="answer"></h2>
+    <p id="sentence" role="status" aria-live="polite"></p>
+    <p id="note"></p><div id="actions"></div><p id="busy" hidden></p>
+    <div id="cards"></div>
+    <p id="confirm"></p>
+    <h3 id="turnTitle" data-t="turn"></h3><div id="ellipses"></div><p class="help" id="turnHelp" data-t="turnHelp"></p>
+    <h3 data-t="curve"></h3><p id="legend"></p><div id="curve"></div><p class="help" id="readout" data-t="curveHelp"></p>
+  </section>
+</main>
+<section id="map" tabindex="-1" aria-labelledby="mapTitle">
+  <h2 id="mapTitle"></h2><p id="mapIntro"></p><div id="mapKey"></div><div id="maps"></div>
+  <p class="help" id="mapRead"></p><p id="mapNow" role="status" aria-live="polite"></p>
+  <div class="bar"><button class="big main" type="button" id="mapTest"></button><button class="big" type="button" id="mapSee"></button></div><p id="mapSum" role="status" aria-live="polite"></p>
+</section>
+<section id="check" tabindex="-1" aria-labelledby="checkTitle">
+  <h2 id="checkTitle" data-t="checkTitle"></h2><p id="checkIntro"></p>
+  <div class="bar"><button class="big main" type="button" id="runCheck" data-t="check"></button><button class="big" type="button" id="spoil" hidden data-t="spoil"></button></div>
+  <div id="progress" hidden><div id="progressBar"></div></div>
+  <p id="summary" role="status" aria-live="polite"></p><div id="tables"></div>
+</section>
+<footer><p id="footer"></p><p><a href="https://doi.org/10.5281/zenodo.25614383">Data, checks and calculator (Zenodo)</a> · <a href="https://github.com/sburakc/skewwedge">Solver (GitHub)</a></p><p id="counter"></p></footer>
+<dialog id="saveBox" aria-labelledby="saveTitle"><h2 id="saveTitle" data-t="save"></h2>
+  <button class="big main" type="button" id="doPrint" data-t="print"></button><p class="help" data-t="printHelp"></p>
+  <button class="big" type="button" id="doCsv" data-t="csv"></button><p class="help" data-t="csvHelp"></p>
+  <button class="big" type="button" id="closeSave" data-t="close"></button></dialog>
+<button id="strip" type="button" hidden></button>
+<article id="sheet" aria-hidden="true"></article>
+<script>/* hesap.js  (paper specific)  The calculation of the letter, solved in the browser.
+   Spectrum of the Sommerfeld integral from the Fredholm equation of the second kind on one line (Section II-A of the letter,
+   same equation as the archived solver "skewwedge"), then the impedance of the shadowed face from the change of phase on the
+   boundary of the passive impedance disk (Sections II-B and II-C). Nothing is read from a table of results.
+   Angles are radians inside this file unless a name ends with "Deg". Complex numbers are [re, im]. */
+const Hesap = (() => {
+  'use strict';
+  const PI = Math.PI, RAD = PI / 180;
+  // ---- complex numbers
+  const C = (a, b = 0) => [a, b], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], sca = (s, a) => [s * a[0], s * a[1]];
+  const div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const abs = a => Math.hypot(a[0], a[1]), inv = a => div([1, 0], a), neg = a => [-a[0], -a[1]];
+  const csin = a => [Math.sin(a[0]) * Math.cosh(a[1]), Math.cos(a[0]) * Math.sinh(a[1])];
+  const ccos = a => [Math.cos(a[0]) * Math.cosh(a[1]), -Math.sin(a[0]) * Math.sinh(a[1])];
+  const csqrt = a => { const r = abs(a), x = Math.sqrt((r + Math.abs(a[0])) / 2); if (r === 0) return [0, 0]; const y = Math.abs(a[1]) / (2 * x); return a[0] >= 0 ? [x, a[1] < 0 ? -y : y] : [y, a[1] < 0 ? -x : x]; };
+  const casin = z => { const w = add([-z[1], z[0]], csqrt(sub([1, 0], mul(z, z)))); return [Math.atan2(w[1], w[0]), -Math.log(abs(w))]; };
+  const ctan = z => {                                   // no overflow for a large imaginary part
+    const s = z[1] >= 0 ? 1 : -1, m = Math.exp(-2 * s * z[1]), er = m * Math.cos(2 * z[0]), ei = s * m * Math.sin(2 * z[0]);
+    const q = div([1 - er, -ei], [1 + er, ei]); return [-s * q[1], s * q[0]];
+  };
+  const ccot = z => neg(ctan([z[0] + PI / 2, z[1]]));
+  // ---- 2 x 2 matrices as [m00, m01, m10, m11]
+  const mm = (A, B) => [add(mul(A[0], B[0]), mul(A[1], B[2])), add(mul(A[0], B[1]), mul(A[1], B[3])), add(mul(A[2], B[0]), mul(A[3], B[2])), add(mul(A[2], B[1]), mul(A[3], B[3]))];
+  const ms = (s, A) => A.map(x => mul(s, x)), ma = (A, B) => A.map((x, i) => add(x, B[i])), Jm = A => [A[2], A[3], neg(A[0]), neg(A[1])];
+
+  /** Numerator, denominator and its derivative of the face matrix M(a) = A(a)^-1 A(-a). */
+  function faceMatrix(a, sb, cb, st) {
+    const s = csin(a), c = ccos(a), ist = inv(st), f1 = add(sca(sb, s), st), f2 = add(sca(sb, s), ist), s2 = mul(s, s);
+    const d = sub([1, 0], sca(1 + cb * cb, s2)), b = sca(sb, mul(sub(st, ist), s)), o = sca(2 * cb, mul(s, c));
+    return { N: [add(d, b), neg(o), o, sub(d, b)], D: mul(f1, f2), dD: mul(sca(sb, c), add(f1, f2)) };
+  }
+  const M = (a, sb, cb, st) => { const f = faceMatrix(a, sb, cb, st); return ms(inv(f.D), f.N); };
+  /** Zeros of the denominator with lo < Re a < hi. */
+  function zeros(sb, st, lo, hi) {
+    const out = [];
+    for (const y of [sca(-1 / sb, st), sca(-1 / sb, inv(st))]) {
+      const a0 = casin(y);
+      for (let m = -3; m <= 3; m++) for (const a of [[a0[0] + 2 * PI * m, a0[1]], [PI - a0[0] + 2 * PI * m, -a0[1]]])
+        if (a[0] > lo && a[0] < hi && !out.some(b => abs(sub(a, b)) < 1e-9)) out.push(a);
+    }
+    return out;
+  }
+
+  /** In-place solution of the dense complex system (row pivoting). re, im: n x (n + m), the last m columns are the right-hand sides. */
+  function solve(re, im, n, m) {
+    const w = n + m;
+    for (let k = 0; k < n; k++) {
+      let p = k, best = -1;
+      for (let i = k; i < n; i++) { const v = re[i * w + k] ** 2 + im[i * w + k] ** 2; if (v > best) { best = v; p = i; } }
+      if (!(best > 0)) return false;
+      if (p !== k) for (let j = k; j < w; j++) { let t = re[k * w + j]; re[k * w + j] = re[p * w + j]; re[p * w + j] = t; t = im[k * w + j]; im[k * w + j] = im[p * w + j]; im[p * w + j] = t; }
+      const kr = re[k * w + k] / best, ki = -im[k * w + k] / best, a = k * w;
+      for (let i = k + 1; i < n; i++) {
+        const b = i * w, xr = re[b + k], xi = im[b + k]; if (xr === 0 && xi === 0) continue;
+        const fr = xr * kr - xi * ki, fi = xr * ki + xi * kr;
+        for (let j = k + 1; j < w; j++) { const ur = re[a + j], ui = im[a + j]; re[b + j] -= fr * ur - fi * ui; im[b + j] -= fr * ui + fi * ur; }
+      }
+    }
+    for (let c = n; c < w; c++) for (let k = n - 1; k >= 0; k--) {
+      let xr = re[k * w + c], xi = im[k * w + c];
+      for (let j = k + 1; j < n; j++) { const ur = re[k * w + j], ui = im[k * w + j], vr = re[j * w + c], vi = im[j * w + c]; xr -= ur * vr - ui * vi; xi -= ur * vi + ui * vr; }
+      const q = div([xr, xi], [re[k * w + k], im[k * w + k]]); re[k * w + c] = q[0]; im[k * w + c] = q[1];
+    }
+    return true;
+  }
+
+  // quality of the discretization: the error behaves as exp(-2 pi q) + exp(-T)
+  const FAST = { q: 1.9, T: 13.5, hmax: 0.5 }, FINE = { q: 2.7, T: 18, hmax: 0.4 }, FINEST = { q: 3.6, T: 23, hmax: 0.3 };
+  let solutions = 0;                                    // counter shown on the page
+
+  /** One wedge with two impedance faces. sources = [[azimuth, 2x2 residue]]: the two columns are the unit incident waves e0 = 1 and h0 = 1. */
+  class Core {
+    constructor(Phi, sb, cb, stp, stm, sources, quality) {
+      Object.assign(this, { Phi, sb, cb, stp, stm: neg(stm), sources }); this.nu = PI / (4 * Phi); solutions++;
+      const zp = zeros(sb, this.stp, -4 * PI, 4 * PI), zm = zeros(sb, this.stm, -4 * PI, 4 * PI);
+      const dist = e => { let d = Phi - Math.abs(e); for (const [a] of sources) d = Math.min(d, Math.abs(a - e)); for (const z of zp) d = Math.min(d, Math.abs(z[0] - Phi + e)); for (const z of zm) d = Math.min(d, Math.abs(z[0] + Phi + e)); return d; };
+      let eps = 0, d = dist(0);
+      if (d < 0.45) { let mx = 0; const cand = []; for (let i = 0; i <= 120; i++) { const e = (-0.6 + 0.01 * i) * Phi, v = dist(e); cand.push([e, v]); mx = Math.max(mx, v); } eps = cand.filter(c => c[1] >= 0.98 * mx).sort((a, b) => Math.abs(a[0]) - Math.abs(b[0]))[0][0]; d = dist(eps); }
+      const h = Math.min(quality.hmax, d / quality.q), n = Math.ceil(quality.T / h), N = 2 * n + 1; Object.assign(this, { eps, d, h, n, N });
+      if (!(d > 0) || N > 500) throw new Error('unresolved');      // no answer is better than a wrong one
+      const t = this.t = new Float64Array(N); for (let i = 0; i < N; i++) t[i] = h * (i - n);
+      // poles: incident wave(s), their reflections, face poles inside the strip (only for a conducting face)
+      this.known = [];
+      for (const [a, r] of sources) { this.known.push([a, r]); this.known.push(a > eps ? [2 * Phi - a, ms([-1, 0], mm(this.Mp([Phi - a, 0]), r))] : [-2 * Phi - a, ms([-1, 0], mm(this.Mm([-Phi - a, 0]), r))]); }
+      this.face = [];
+      for (const z of zeros(sb, this.stp, 0, Phi - eps)) { const f = faceMatrix(z, sb, cb, this.stp); this.face.push([[Phi + z[0], z[1]], [Phi - z[0], -z[1]], ms(inv(f.dD), f.N)]); }
+      for (const z of zeros(sb, this.stm, -(Phi + eps), 0)) { const f = faceMatrix(z, sb, cb, this.stm); this.face.push([[-Phi + z[0], z[1]], [-Phi - z[0], -z[1]], ms(inv(f.dD), f.N)]); }
+      this.unknowns = 2 * N + 2 * this.face.length; this.assemble();
+    }
+    Mp(a) { return M(a, this.sb, this.cb, this.stp); }
+    Mm(a) { return M(a, this.sb, this.cb, this.stm); }
+    /** Contribution of the known poles, 2 x 2. */
+    P(al) { let out = [[0, 0], [0, 0], [0, 0], [0, 0]]; for (const [a, r] of this.known) out = ma(out, ma(ms(sca(this.nu, ccot([this.nu * (al[0] - a), this.nu * al[1]])), r), ms([-this.cb * this.nu, 0], Jm(r)))); return out; }
+    /** Matrix that multiplies the unknown residue of face pole q. */
+    E(al, a) { const c = sca(this.nu, ccot(sca(this.nu, sub(al, a)))), k = this.cb * this.nu; return [c, [-k, 0], [k, 0], c]; }
+    assemble() {
+      const { Phi, eps, h, N, t, cb, nu, face } = this, ny = face.length, n = 2 * N + 2 * ny, w = n + 2, g = h / (8 * Phi);
+      const re = new Float64Array(n * w), im = new Float64Array(n * w), K = [], dM = [];
+      for (let s = 0; s < 2 * N - 1; s++) K.push(ctan([2 * nu * eps, -nu * h * (s - 2 * this.n)]));    // the kernel depends on t_i + t_j only
+      for (let j = 0; j < N; j++) dM.push(ma(this.Mp([Phi - eps, t[j]]), ms([-1, 0], this.Mm([-Phi - eps, t[j]]))));
+      const put = (r, c, z) => { re[r * w + c] += z[0]; im[r * w + c] += z[1]; };
+      for (let j = 0; j < N; j++) {
+        const D = dM[j], L = ms([cb, 0], Jm(D));
+        for (let i = 0; i < N; i++) {
+          const kr = K[i + j][0], ki = K[i + j][1];
+          for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) { const x = D[2 * a + c], y = L[2 * a + c], p = (2 * i + a) * w + 2 * j + c; re[p] = -g * (kr * x[0] - ki * x[1] + y[0]); im[p] = -g * (kr * x[1] + ki * x[0] + y[1]); }
+        }
+      }
+      for (let i = 0; i < 2 * N; i++) re[i * w + i] += 1;
+      for (let i = 0; i < N; i++) {
+        const al = [eps, -t[i]], P = this.P(al); for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) put(2 * i + a, n + c, P[2 * a + c]);
+        face.forEach((f, q) => { const E = this.E(al, f[0]); for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) put(2 * i + a, 2 * N + 2 * q + c, neg(E[2 * a + c])); });
+      }
+      face.forEach(([, b, R], p) => {
+        const row = 2 * N + 2 * p;
+        for (let j = 0; j < N; j++) { const k = ctan(sca(nu, [b[0] + eps, b[1] - t[j]])), B = mm(R, ma(ms(sca(g, k), dM[j]), ms([g * cb, 0], Jm(dM[j])))); for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) put(row + a, 2 * j + c, neg(B[2 * a + c])); }
+        face.forEach((f, q) => { const B = mm(R, this.E(b, f[0])); for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) put(row + a, 2 * N + 2 * q + c, neg(B[2 * a + c])); });
+        const B = mm(R, this.P(b)); for (let a = 0; a < 2; a++) { put(row + a, row + a, [1, 0]); for (let c = 0; c < 2; c++) put(row + a, n + c, B[2 * a + c]); }
+      });
+      this.ok = solve(re, im, n, 2);
+      const x = (r, c) => [re[r * w + n + c], im[r * w + n + c]];
+      this.H = dM.map((D, j) => mm(D, [x(2 * j, 0), x(2 * j, 1), x(2 * j + 1, 0), x(2 * j + 1, 1)]));
+      this.Hs = Jm(this.H.reduce(ma)); this.rf = face.map((f, q) => { const r = 2 * N + 2 * q; return [x(r, 0), x(r, 1), x(r + 1, 0), x(r + 1, 1)]; });
+    }
+    /** Spectrum S(alpha) for real alpha, 2 x 2 (rows: E_z and Z0 H_z, columns: the two unit incident waves). */
+    S(x) {
+      const { Phi, nu, eps, h, N, t, H, cb } = this;
+      if (x > Phi) return mm(this.Mp([x - Phi, 0]), this.S(2 * Phi - x));
+      if (x < -Phi) return mm(this.Mm([x + Phi, 0]), this.S(-2 * Phi - x));
+      const o = new Float64Array(8);
+      for (let j = 0; j < N; j++) { const k = ctan([nu * (x + eps), -nu * t[j]]), B = H[j]; for (let q = 0; q < 4; q++) { const z = B[q]; o[2 * q] += k[0] * z[0] - k[1] * z[1]; o[2 * q + 1] += k[0] * z[1] + k[1] * z[0]; } }
+      const g = h / (8 * Phi); let out = this.P([x, 0]).map((z, q) => [z[0] + g * (o[2 * q] + cb * this.Hs[q][0]), z[1] + g * (o[2 * q + 1] + cb * this.Hs[q][1])]);
+      this.face.forEach((f, q) => { out = ma(out, mm(this.E([x, 0], f[0]), this.rf[q])); });
+      return out;
+    }
+  }
+
+  /** Wedge of the letter: PhiDeg, betaDeg, phi0 (rad), thetaPlus [re, im]; zeta = Z_-/Z0 as [re, im], or null for a conducting shadowed face. */
+  class Wedge {
+    constructor(w, zeta, quality = FINE) {
+      const Phi = w.PhiDeg * RAD, sb = Math.sin(w.betaDeg * RAD), cb = Math.abs(w.betaDeg - 90) < 1e-12 ? 0 : Math.cos(w.betaDeg * RAD), stp = csin(w.thetaPlus), o = [0, 0], e = [1, 0];
+      this.shift = zeta ? 0 : Phi; const a = w.phi0 + this.shift;
+      this.core = zeta ? new Core(Phi, sb, cb, stp, inv(zeta), [[a, [e, o, o, e]]], quality) : new Core(2 * Phi, sb, cb, stp, stp, [[a, [e, o, o, e]], [-a, [[-1, 0], o, o, e]]], quality);
+    }
+    /** Diffraction coefficients at an azimuth (degrees): [De(e0), De(h0), Dh(e0), Dh(h0)]. */
+    D(deg) {
+      const x = (deg + 1e-7) * RAD + this.shift, A = this.core.S(x - PI), B = this.core.S(x + PI), c = Math.sqrt(0.5) / Math.sqrt(2 * PI);
+      return A.map((z, i) => mul([c, -c], sub(z, B[i])));
+    }
+  }
+
+  // ---- polarization of the ray
+  const incident = psi => psi === 90 ? [0, 1] : psi === 0 ? [1, 0] : [Math.cos(psi * RAD), Math.sin(psi * RAD)];
+  const field = (D, psi) => { const [e, h] = incident(psi); return [add(sca(e, D[0]), sca(h, D[1])), add(sca(e, D[2]), sca(h, D[3]))]; };   // [De, Dh]
+  const circular = d => [[-d[0][0] - d[1][1], -d[0][1] + d[1][0]], [-d[0][0] + d[1][1], -d[0][1] - d[1][0]]];                              // u + jv, u - jv
+  const axialRatio = d => { const [a, b] = circular(d).map(abs); return 20 * Math.log10((a + b) / Math.abs(a - b)); };
+  const power = d => abs(d[0]) ** 2 + abs(d[1]) ** 2, dB = (d, d0) => 10 * Math.log10(power(d) / power(d0));
+  const zetaOf = g => div(add([1, 0], g), sub([1, 0], g)), gammaOf = z => div(sub(z, [1, 0]), add(z, [1, 0]));
+  const reflectionDeg = w => 2 * w.PhiDeg - w.phi0 / RAD - 180, shadowDeg = w => w.phi0 / RAD - 180;
+  const range = w => { const a = Math.ceil(reflectionDeg(w)) + 2; let b = Math.ceil(w.PhiDeg - 2) - 1; return [a, b]; };
+
+  // ---- samples on the boundary of the impedance disk, |Gamma| = 0.99
+  const RADIUS = 0.99, SAMPLES = 240, TERMS = 120, NODES = 28;
+  /** Prepares one wedge: D on 240 faces around the disk and at Chebyshev azimuths. onProgress(0..1) may be async (it lets the page breathe). */
+  async function prepare(w, onProgress) {
+    const lo = reflectionDeg(w) + 1, hi = w.PhiDeg - 0.3, rb = reflectionDeg(w), sbd = shadowDeg(w), x = [], bw = [];
+    for (let i = 0; i < NODES; i++) { const a = PI * (i + 0.5) / NODES; x.push((lo + hi) / 2 + (hi - lo) / 2 * Math.cos(a)); bw.push((i % 2 ? -1 : 1) * Math.sin(a)); }
+    const smooth = p => Math.sin((p - rb) * RAD / 2) * Math.sin((p - sbd) * RAD / 2);          // removes the two poles from the interpolation
+    const V = new Float64Array(SAMPLES * NODES * 8);
+    for (let s = 0; s < SAMPLES; s++) {
+      const a = 2 * PI * (s + 0.5) / SAMPLES, k = new Wedge(w, zetaOf([RADIUS * Math.cos(a), RADIUS * Math.sin(a)]), FAST);
+      for (let i = 0; i < NODES; i++) { const D = k.D(x[i]), f = smooth(x[i]); for (let q = 0; q < 4; q++) { V[(s * NODES + i) * 8 + 2 * q] = f * D[q][0]; V[(s * NODES + i) * 8 + 2 * q + 1] = f * D[q][1]; } }
+      if (onProgress && s % 8 === 7) await onProgress((s + 1) / SAMPLES);
+    }
+    const p = { w, x, bw, V, smooth, pec: new Wedge(w, null, FINE), cache: new Map() };
+    for (const [s, t] of [[7, 0.03], [66, 0.35], [131, 0.65], [198, 0.97]]) {                   // the samples are compared with finer solutions
+      const a = 2 * PI * (s + 0.5) / SAMPLES, deg = lo + t * (hi - lo), D = new Wedge(w, zetaOf([RADIUS * Math.cos(a), RADIUS * Math.sin(a)]), FINE).D(deg).flat(), v = atAzimuth(p, deg);
+      let e = 0, m = 0; for (let q = 0; q < 8; q++) { e = Math.max(e, Math.abs(D[q] - v[s * 8 + q])); m = Math.max(m, Math.abs(D[q])); } if (!(e < 1e-4 * m)) throw new Error('unresolved');
+    }
+    p.cache.clear(); return p;
+  }
+  /** D on the 240 faces at one azimuth: Float64Array(240 * 8). */
+  function atAzimuth(p, deg) {
+    if (p.cache.has(deg)) return p.cache.get(deg);
+    const c = p.x.map((x, i) => p.bw[i] / (deg - x)), hit = p.x.indexOf(deg), sum = c.reduce((a, b) => a + b, 0), f = 1 / p.smooth(deg), out = new Float64Array(SAMPLES * 8);
+    for (let s = 0; s < SAMPLES; s++) for (let q = 0; q < 8; q++) { let v = 0; if (hit >= 0) v = p.V[(s * NODES + hit) * 8 + q]; else { for (let i = 0; i < NODES; i++) v += c[i] * p.V[(s * NODES + i) * 8 + q]; v /= sum; } out[s * 8 + q] = v * f; }
+    p.cache.set(deg, out); return out;
+  }
+  /** Unwanted circular component F on the circle. hand = +1 left (u + jv = 0), -1 right (u - jv = 0). */
+  function unwanted(v, psi, hand) {
+    const [e, h] = incident(psi), F = new Float64Array(2 * SAMPLES);
+    for (let s = 0, b = 0; s < SAMPLES; s++, b += 8) { const er = e * v[b] + h * v[b + 2], ei = e * v[b + 1] + h * v[b + 3], hr = e * v[b + 4] + h * v[b + 6], hi = e * v[b + 5] + h * v[b + 7]; F[2 * s] = -er - hand * hi; F[2 * s + 1] = -ei + hand * hr; }
+    return F;
+  }
+  /** Number of passive solutions from the change of phase along the circle, and the largest phase step (radians). */
+  function turns(F) {
+    let total = 0, big = 0, a = F[2 * SAMPLES - 2], b = F[2 * SAMPLES - 1];
+    for (let s = 0; s < SAMPLES; s++) { const c = F[2 * s], d = F[2 * s + 1], st = Math.atan2(a * d - b * c, a * c + b * d); total += st; if (Math.abs(st) > big) big = Math.abs(st); a = c; b = d; }
+    return [Math.round(total / (2 * PI)), big];
+  }
+  /** Power series of F in Gamma (120 terms). */
+  function series(F) {
+    const c = [];
+    for (let k = 0; k < TERMS; k++) { let r = 0, i = 0; for (let s = 0; s < SAMPLES; s++) { const m = (k * (2 * s + 1)) % (2 * SAMPLES), a = COS[m], b = -SIN[m]; r += F[2 * s] * a - F[2 * s + 1] * b; i += F[2 * s] * b + F[2 * s + 1] * a; } const g = SAMPLES * RADIUS ** k; c.push([r / g, i / g]); }
+    return c;
+  }
+  const COS = Array.from({ length: 2 * SAMPLES }, (_, m) => Math.cos(PI * m / SAMPLES)), SIN = Array.from({ length: 2 * SAMPLES }, (_, m) => Math.sin(PI * m / SAMPLES));
+  const horner = (c, g) => { let f = [0, 0], d = [0, 0]; for (let k = c.length - 1; k >= 0; k--) { d = add(mul(d, g), f); f = add(mul(f, g), c[k]); } return [f, d]; };
+  /** The single zero inside the circle: contour integral, then Newton steps on the series. */
+  function rootOf(F) {
+    let g = [0, 0];
+    for (let s = 0; s < SAMPLES; s++) { const a = (s + 1) % SAMPLES, b = (s + SAMPLES - 1) % SAMPLES, th = 2 * PI * (s + 0.5) / SAMPLES, d = [(F[2 * a] - F[2 * b]) / 2, (F[2 * a + 1] - F[2 * b + 1]) / 2]; g = add(g, mul([RADIUS * Math.cos(th), RADIUS * Math.sin(th)], div(d, [F[2 * s], F[2 * s + 1]]))); }
+    g = div(g, [0, 2 * PI]); if (abs(g) >= 1) g = sca(0.95 / abs(g), g);
+    const c = series(F); let slope;
+    for (let i = 0; i < 80; i++) { const [f, d] = horner(c, g); slope = d; let n = sub(g, div(f, d)); if (abs(n) > 0.995) n = sca(0.98 / abs(n), n); const step = abs(sub(n, g)); g = n; if (step < 1e-14) break; }
+    return { g, slope };
+  }
+  /** Passive impedance that makes the ray circular. Every answer is confirmed by a new solution of the equation; without agreement no number is given. */
+  function findFace(p, deg, psi, hand) {
+    const F = unwanted(atAzimuth(p, deg), psi, hand), [n, big] = turns(F);
+    if (n < 0 || n > 1 || (n === 0 && big > 2.6)) return { status: 'unsure', why: 'phase' };      // a solution lies almost on the circle
+    if (n === 0) return { status: 'none' };
+    const { g, slope } = rootOf(F); return refine(p.w, deg, psi, hand, g, slope);
+  }
+  /** Newton steps with new solutions of the equation from a starting value g. */
+  function refine(w, deg, psi, hand, g, slope) {
+    const i0 = hand === 1 ? 0 : 1, at = x => { const k = new Wedge(w, zetaOf(x), FINE), c = circular(field(k.D(deg), psi)); return { k, f: c[i0], r: abs(c[i0]) / abs(c[1 - i0]) }; };
+    let q = at(g); if (!slope) slope = sca(1e4, sub(at(add(g, [1e-4, 0])).f, q.f));
+    for (let i = 0; i < 6 && q.r > 1e-9; i++) {
+      const n = sub(g, div(q.f, slope)); if (!(abs(n) < 0.9999)) return { status: 'unsure', why: 'edge' };
+      const t = at(n); if (t.r > 0.2 * q.r) { if (t.r < q.r) { q = t; g = n; } break; }
+      const step = sub(n, g); if (abs(step) > 1e-7) slope = div(sub(t.f, q.f), step);         // secant
+      q = t; g = n;
+    }
+    if (!(q.r < 1e-6)) return { status: 'unsure', why: 'verify' };
+    return { status: abs(g) > 0.985 ? 'edge' : 'ok', gamma: g, zeta: zetaOf(g), residual: q.r, wedge: q.k };
+  }
+  /** Polarization angle (1 degree steps) with the largest power density relative to the conducting face; null if there is none. */
+  function bestPsi(p, deg, hand) {
+    const v = atAzimuth(p, deg), D0 = p.pec.D(deg); let best = null;
+    for (let psi = 0; psi < 180; psi++) {
+      const F = unwanted(v, psi, hand); if (turns(F)[0] !== 1) continue;
+      const { g } = rootOf(F), e = [0, 1].map(i => { const [a, b] = incident(psi), G = new Float64Array(2 * SAMPLES); for (let s = 0; s < SAMPLES; s++) { const q = s * 8 + 4 * i; G[2 * s] = a * v[q] + b * v[q + 2]; G[2 * s + 1] = a * v[q + 1] + b * v[q + 3]; } return horner(series(G), g)[0]; });
+      const P = dB(e, field(D0, psi)); if (!best || P > best.dB) best = { psi, dB: P };
+    }
+    return best;
+  }
+  /** Azimuths (1 degree steps) with a passive solution, for psi = 90 degrees and for any psi. Returns {left90, right90, leftAny, rightAny} as lists. */
+  async function ranges(p, breathe) {
+    const [a, b] = range(p.w), out = { left90: [], right90: [], leftAny: [], rightAny: [] };
+    for (let deg = a; deg <= b; deg++) {
+      const v = atAzimuth(p, deg);
+      for (const [hand, name] of [[1, 'left'], [-1, 'right']]) {
+        if (turns(unwanted(v, 90, hand))[0] > 0) { out[name + '90'].push(deg); out[name + 'Any'].push(deg); continue; }
+        for (let psi = 0; psi < 180; psi++) if (turns(unwanted(v, psi, hand))[0] > 0) { out[name + 'Any'].push(deg); break; }
+      }
+      if (breathe && deg % 12 === 0) await breathe();
+    }
+    return out;
+  }
+  const has = (v, psi, hand) => turns(unwanted(v, psi, hand))[0] > 0;
+  return { has, refine, Wedge, FAST, FINE, FINEST, prepare, atAzimuth, findFace, bestPsi, ranges, range, reflectionDeg, shadowDeg, field, circular, axialRatio, power, dB, zetaOf, gammaOf, abs, sub, casin, inv, count: () => solutions, RADIUS };
+})();
+
+/* harita_veri.js  (paper specific, written by betik/harita_gom.py)  Stored map of the letter: 15946 solutions, power relative to a metal face. */
+const HaritaVeri = { lo: -25.0, first: -11, n: 144, solved: 15946, runs: '2fu 6 26 1u 20 20 1w 24 1t 27 1r 29 1p 2b 1n 2d 1l 2f 1j 2h 1i 2i 1h 2j 1f 2l 1e 2m 1d 2n 1c 2o 1b 2p 1a 2q 1a 2q 19 2r 18 2s 17 2t 17 2t 16 2u 15 2v 15 2v 14 2w 13 2x 13 2x 12 2y 11 2z 11 2z 10 30 10 30 z 31 y 32 y 32 x 33 x 33 w 34 w 34 v 35 u 36 u 36 t 37 t 37 s 38 s 38 r 39 r 39 q 3a q 3a p 3b p 3b o 3c o 3c n 3d n 3d m 3e m 3e l 2x 13 2g 1j 27 1t 20 1z 1v 25 1q 2a 1m 2d 1j 2h 1f 2l 1c 2n 1a 2q 18 2s 15 2v 13 2x 11 2z z 31 x 33 v 35 t 37 s 38 q 3a p 3b p 3b o 3c o 3c o 3c n 3d n 3d n 3d n 3d m 3f l 3f l 3f l 3g j 3h j 3i i 3j 6 1 a 3k 3 2 a 3q a 3p b 3p b 3o b 3p b 3o c 3o c 3o b 3p b 3p a 3q a 3q a 3r 8 3s 7 3u 5 3w 3 4zp 1n 2d 1j 2h 1f 2k 1d 2n 1a 2q 17 2t 14 2w 11 2z z 31 x 33 v 34 v 35 u 36 u 36 t 37 t 37 t 37 s 38 s 38 s 38 s 39 q 3a q 3a q 3a q 3a p 3b p 3c o 3c o 3c n 3e m 3e m 3f l 3g j 3k g 3j h 3j h 3i h 3j h 3j h 3i h 3j h 3j h 3i i 3i h 3j h 3j g 3k g 3l f 3l e 3m d 3o c 3p a 3q 9 3s 7 3v 4 6n2 3 1y 22 1t 27 1q 2a 1o 2c 1m 2e 1k 2g 1j 2h 1h 2j 1g 2k 1f 2l 1e 2m 1c 2o 1b 2p 1b 2p 1a 2q 19 2r 18 2s 17 2t 17 2t 16 2u 15 2v 14 2w 14 2w 13 2x 13 2x 12 2y 11 2z 11 2z 10 30 10 30 z 31 z 31 y 32 y 32 x 33 w 34 w 34 v 35 v 35 u 36 u 36 t 37 t 37 s 38 s 38 s 38 r 39 r 39 q 3a q 3a p 3b p 3b o 3c o 3c n 3d n 3d n 3d m 3e m 3e l 3f l 2w d 6 l 2d 1m 24 1w 1x 22 1s 1p', val: 'HhHhHhHgHgHgHDHFHHHJHMHOHQHTHVHXHaHcHeHgHhHjHlHmHoHpHrHsHtHuHvHwHxHyHzH-H-H_I0I0I1I1I2I2I3I3I4I4I4I5I5I5I5I6I6I6I6I6I6I6I6I6I7I7I7I6I6I6I6I6I6I6H5H8HBHFHJHMHQHUHYHcHfHjHmHpHsHvHxH-I0I2I5I7I8IAICIDIFIGIIIJIKILIMINIOIPIQIQIRISISITIUIUIVIVIVIWIWIXIXIXIXIYIYIYIYIYIYIZIZIZIZIZIZIZIZIZIZIZIZIZGwG-H2H8HEHKHPHVHbHgHlHqHvHzI1I5I9ICIGIJIMIOIRITIWIYIaIcIdIfIgIiIjIlImInIoIpIqIrIsIsItIuIvIvIwIwIxIxIyIyIyIzIzIzI-I-I-I-I_I_I_I_I_I_I_I_I_J0J0J0J0J0I_I_GhGmGuH0H8HGHOHWHeHlHsHzI3I8IEIJIOISIWIaIeIhIkInIqItIvIxI-J0J1J3J5J6J8J9JBJCJDJEJFJGJHJIJJJJJKJLJLJMJMJNJNJOJOJPJPJPJQJQJQJQJRJRJRJRJRJRJSJSJSJSJSJSJSJSJSJSJSGSGbGmGxH7HIHTHdHmHvI2IAIHIOIUIaIgIlIqIuIyJ0J4J7JAJDJGJJJLJNJQJSJTJVJXJYJaJbJdJeJfJgJhJiJjJkJkJlJmJmJnJoJoJpJpJpJqJqJrJrJrJsJsJsJsJsJtJtJtJtJtJtJuJuJuJuJuJuJuJuJuGAGNGbGrH3HIHVHiHtI2ICIMIUIcIkIqIxJ1J6JBJGJLJPJSJWJZJdJfJiJlJnJpJrJtJvJxJzJ-K0K1K2K3K4K5K6K7K8K9KAKAKBKCKCKDKDKEKEKFKFKFKGKGKGKHKHKHKHKIKIKIKIKIKIKJKJKJKJKJKJKJKJKJKJFoG3GMGgGzHEHVHkHyI9ILIWIgIpIyJ4JBJIJOJUJZJeJjJnJrJvJyJ_K2K5K8KAKDKFKHKJKLKMKOKPKRKSKTKUKVKWKXKYKZKaKaKbKcKcKdKdKeKeKfKfKgKgKgKhKhKhKhKiKiKiKiKiKjKjKjKjKjKjKjKkKkKkKkKkKkFKFfG1GQGnH7HRHkH-IEISIeIqI-J8JHJQJXJeJlJrJwJ_K4K9KDKHKKKOKRKUKWKZKbKeKgKiKjKlKnKoKqKrKsKtKuKvKwKxKyKzK-K-K_L0L0L1L1L2L2L3L3L3L4L4L4L5L5L5L5L6L6L6L6L6L7L7L7L7L7L7L7L8L8L8L8L8ElF6FZG2GVGwHJHfHzIFIVIkIxJ8JJJTJcJlJtJ-K5KBKHKMKRKWKaKeKiKlKpKsKuKxKzL0L2L4L6L8L9LBLCLDLFLGLHLILJLKLLLMLMLNLOLOLPLPLQLQLRLRLSLSLSLTLTLTLULULULULVLVLVLVLVLWLWLWLWLWLWLWLXLXLXLXLXEQExFWG5GcH4HUHsICIVImJ0JEJRJcJnJxK4KCKKKRKXKdKjKoKtKxK_L3L6LALDLGLILLLNLPLSLTLVLXLYLaLbLdLeLfLgLhLiLjLkLkLlLmLmLnLnLoLoLpLpLqLqLqLrLrLrLsLsLsLtLtLtLtLtLuLuLuLuLuLuLvLvLvLvLvLvLvLvE6EoFUG7GiHDHgI3IQIkJ1JHJWJjJwK5KFKOKXKfKmKtKzL2L8LDLHLLLPLTLWLZLcLfLiLkLmLoLqLsLuLwLxLyL-L_M0M1M2M3M4M5M6M6M7M8M8M9M9MAMAMBMBMCMCMCMDMDMDMDMEMEMEMEMFMFMFMFMFMFMGMGMGMGMGMGMHMHMHMHMHDBDqEfFSGAGoHLHqIFIeIzJGJYJnJ_KCKNKYKiKrKzL4LBLILNLTLYLdLhLlLpLsLvLyL_M2M4M7M9MBMDMEMGMIMJMKMMMNMOMPMQMRMRMSMTMUMUMVMWMWMXMXMXMYMYMZMZMZMaMaMaMaMbMbMbMbMcMcMcMcMcMcMdMdMdMdMdMdMeMeMeMeMeCjDXEVFOGBGtHTH-IRIqJBJVJnK1KGKTKfKqK_L8LGLOLVLcLiLnLtLxM0M4M8MBMFMIMLMNMQMSMUMXMYMaMcMdMfMgMhMjMkMlMmMnMoMoMpMqMqMrMsMsMtMtMuMuMuMvMvMvMwMwMwMxMxMxMxMxMyMyMyMyMyMzMzMzMzMzMzM-M-M-M-M-M-M-CFDCEIFIGAGvHYI6IbJ0JOJjK0KHKWKkKxL6LHLQLZLhLoLvL_M5MBMGMKMOMSMWMZMdMgMiMlMnMqMsMuMvMxMzM-N0N1N2N3N4N5N6N7N8N9N9NANBNBNCNCNDNDNENENENFNFNFNGNGNGNGNHNHNHNHNHNININININININJNJNJNJNJNJNKNKNKNKNKBlCpE2FAG7GwHcICIjJAJZJvKDKVKlK-LBLNLYLiLrLzM5MCMIMOMUMZMeMiMmMqMuMxM-N1N3N6N8NANCNENGNHNJNKNMNNNONPNQNRNSNTNUNUNVNWNWNXNXNYNYNZNZNZNaNaNaNbNbNbNbNcNcNcNcNcNdNdNdNdNdNdNeNeNeNeNeNeNfNfNfNfNfNfBFCMDlE-G0GvHeIHIqJIJjK5KQKjK-LDLQLdLoLzM6MFMNMUMbMhMnMsMxM_N4N7NBNENINLNNNQNSNUNWNYNaNcNdNfNgNhNiNkNlNmNmNnNoNpNpNqNrNrNsNsNtNtNtNuNuNvNvNvNvNwNwNwNwNxNxNxNxNxNxNyNyNyNyNyNyNzNzNzNzNzNzN-N-N-N-AnBrDMEjFtGqHeIKIvJQJsKFKbKvLBLRLfLsM2MDMNMWMeMlMsMzN3N8NDNINMNQNUNYNbNeNhNjNmNoNqNsNuNvNxNyN-N_O0O1O3O3O4O5O6O7O7O8O9O9OAOAOBOBOCOCOCODODODODOEOEOEOEOFOFOFOFOFOGOGOGOGOGOGOGOHOHOHOHOHOHOIOIOIOIOIBFCtEOFfGjHbIKIyJVJzKOKlL4LNLeLtM4MHMSMcMmMuN0N7NENKNQNVNaNfNjNnNqNtNxNzO0O3O5O7O9OBODOEOGOHOJOKOLOMONOOOPOQOQOROSOSOTOTOUOUOVOVOWOWOWOXOXOXOXOYOYOYOYOYOZOZOZOZOZOZOaOaOaOaOaOaObObObObObObOcOcOcOcAdCIDzFNGXHVIIIzJZK3KVKuLELYLqM4MIMVMhMrM_N8NGNONVNbNhNnNsNwN_O3O6OAODOGOJOLOOOQOSOUOWOXOZOaOcOdOeOfOgOhOiOjOjOkOlOlOmOnOnOoOoOoOpOpOpOqOqOqOrOrOrOrOrOsOsOsOsOsOsOtOtOtOtOtOtOuOuOuOuOuOuOvOvOvOvOvOvA2BdDSF0GIHLIDIyJbK7KbL0LNLiL_MGMVMiMvN4NENNNWNeNlNsNyO1O7OBOGOKOOOROVOYObOdOgOiOkOmOoOqOrOtOuOvOxOyOzO-O_O_P0P1P2P2P3P3P4P4P5P5P6P6P6P7P7P7P7P8P8P8P8P8P9P9P9P9P9P9PAPAPAPAPAPAPAPBPBPBPBPBPBPCPCPCPCPC9eAtCpEYF-H8I5IvJaK9KgL6LVLrM9MRMgMvN6NHNSNcNlNtN_O5OCOIONOSOXObOfOjOmOpOsOvOxO-P0P2P4P6P7P9PAPCPDPEPFPGPHPIPJPJPKPLPLPMPMPNPNPOPOPOPPPPPPPQPQPQPQPRPRPRPRPRPRPSPSPSPSPSPSPTPTPTPTPTPTPTPUPUPUPUPUPUPVPVPVA8C4D-FaGsHwIoJXKAKjLBLbLzMIMaMrN4NINUNgNqNzO6OEOLOROYOdOiOnOsOwO-P1P4P7PAPDPFPIPKPMPNPPPRPSPUPVPWPXPYPZPaPbPbPcPdPdPePfPfPfPgPgPhPhPhPiPiPiPiPjPjPjPjPjPkPkPkPkPkPkPkPlPlPlPlPlPlPlPmPmPmPmPmPmPmPnPnPnPn9XBEDIF4GWHhIeJSK8KjLELgM3MQMjM_NFNTNgNsO1OBOKOSOaOgOnOtOyP1P6PAPEPIPLPOPRPUPWPZPbPdPfPhPiPkPlPmPoPpPqPrPsPtPtPuPvPvPwPwPxPxPyPyPzPzPzP-P-P-P-P-P_P_P_P_P_Q0Q0Q0Q0Q0Q0Q0Q1Q1Q1Q1Q1Q1Q1Q1Q2Q2Q2Q2Q2Q2Q3Q3Q3Q39HAOCVESG3HNIRJKK3KiLFLkM9MWMrN8NPNeNsO2OEOOOXOgOoOvP0P6PBPHPMPQPUPYPbPfPiPlPnPqPsPuPwPyPzP_Q0Q2Q3Q4Q5Q6Q7Q8Q9QAQAQBQBQCQDQDQDQEQEQFQFQFQFQGQGQGQGQHQHQHQHQHQHQHQIQIQIQIQIQIQIQJQJQJQJQJQJQJQJQKQKQKQKQKQLQLQL9fBbDjFXG-IAJ8JyKfLFLmMCMcMyNGNYNoO1OEOQOaOkOtP0P7PEPLPQPWPbPgPkPoPrPvPyP_Q2Q4Q6Q9QBQDQEQGQHQJQKQLQMQNQOQPQQQRQSQSQTQTQUQUQVQVQWQWQWQXQXQXQXQYQYQYQYQYQYQZQZQZQZQZQZQZQZQaQaQaQaQaQaQaQaQbQbQbQbQbQbQcQcQcQcQc9GAgCtEtGVHqIvJoKZLCLmMFMgN2NNNgNxOBOOObOmOxP4PDPLPSPZPfPlPqPvPzQ1Q5Q9QCQFQIQKQNQPQRQTQVQXQYQaQbQcQdQeQfQgQhQiQjQjQkQkQlQlQmQmQnQnQnQoQoQoQpQpQpQpQpQpQqQqQqQqQqQqQqQrQrQrQrQrQrQrQrQrQsQsQsQsQsQsQsQtQtQtQtQtQu9N9tBwE5FwHPIcJbKQL7LkMFMjN6NTNnO3OKOYOmOyP7PGPQPYPgPnPtPzQ2Q8QCQGQKQOQSQVQYQaQdQfQhQjQlQnQpQqQrQtQuQvQwQxQyQzQzQ-Q_Q_R0R0R1R1R2R2R2R3R3R3R3R4R4R4R4R4R5R5R5R5R5R5R5R5R6R6R6R6R6R6R6R6R6R7R7R7R7R7R7R7R8R8R8R8R8R99PAzDCFDGuIEJKKFL0LgMEMkN9NYNtOBOSOhOvP6PIPSPcPlPtP-Q5QBQHQMQRQVQaQdQhQkQnQqQtQvQxQzQ_R1R3R4R6R7R8RARBRCRCRDRERFRFRGRHRHRIRIRIRJRJRKRKRKRKRLRLRLRLRLRLRMRMRMRMRMRMRMRMRMRNRNRNRNRNRNRNRNRNRORORORORORORORPRPRPRPRQ9RA9CEEQGGHmI_K0KsLaMBMjNBNbNyOHOZOqP3PGPSPdPoPxQ3QBQIQPQVQaQfQkQoQsQwQzR1R4R6R9RBRDRFRHRJRLRMRNRPRQRRRSRTRURVRVRWRXRXRYRYRZRZRZRaRaRaRbRbRbRbRcRcRcRcRcRcRcRdRdRdRdRdRdRdRdRdRdReReReReReReReReRfRfRfRfRfRfRgRgRgRg9y9gBIDVFYHDIbJjKfLRM6MhNBNdO0OMOgOxPBPPPcPoPzQ6QFQOQVQcQiQoQtQyR1R5R9RCRGRJRMRORRRTRVRXRZRaRcRdRfRgRhRiRjRkRlRmRmRnRoRoRpRpRqRqRqRrRrRrRrRsRsRsRsRsRtRtRtRtRtRtRtRtRtRuRuRuRuRuRuRuRuRuRuRvRvRvRvRvRvRvRvRwRwRwRwRwRx9gAVCYEiGaI6JMKOLGL-MdNANeO3OQOlP2PJPYPmPyQ7QIQRQaQhQpQvQ_R5RARFRJRNRRRVRYRbRdRgRiRlRnRoRqRsRtRvRwRxRyRzR-R_S0S1S1S2S2S3S3S4S4S5S5S5S6S6S6S6S6S7S7S7S7S7S7S7S8S8S8S8S8S8S8S8S8S8S8S9S9S9S9S9S9S9S9S9SASASASASASASBSBSBA6A2BeDoFqHXIwK4L1LqMWN6NdO4OTOqP8PQPgPuQ6QIQSQcQlQuQ_R6RDRIRORTRXRcRgRjRnRqRtRvRyR-S0S2S4S5S7S8SASBSCSDSESFSGSHSHSISJSJSKSKSKSLSLSMSMSMSMSNSNSNSNSNSNSOSOSOSOSOSOSOSOSOSOSOSPSPSPSPSPSPSPSPSPSPSPSQSQSQSQSQSQSRSRSRSRSRA0AvCtE_GsIPJhKlLdMON1NbO4OVOtPDPWPnQ0QEQRQdQnQxR3RBRJRPRVRbRgRlRqRuRyR_S2S5S8SBSDSFSHSJSLSNSOSPSRSSSTSUSVSWSXSXSYSZSZSaSaSbSbSbScScScSdSdSdSdSdSdSeSeSeSeSeSeSeSeSeSeSfSfSfSfSfSfSfSfSfSfSfSfSgSgSgSgSgSgSgShShShShShSiAPAVC1E6G6HpJEKPLNMCMvNWO2OVOvPGPbPtQ8QNQaQmQxR5RFRNRVRcRiRoRuRzS2S6SASDSHSKSNSQSSSUSXSZSaScSeSfSgSiSjSkSlSmSmSnSoSpSpSqSqSrSrSrSsSsSsStStStStStSuSuSuSuSuSuSuSuSuSvSvSvSvSvSvSvSvSvSvSvSvSvSvSwSwSwSwSwSwSwSwSxSxSxSxSxSyB3AUBODFFIH8IiJ_L4L-MlNQN-OUOwPJPfPzQEQUQiQvR5RGRQRYRhRoRvR_S5SASFSKSOSSSVSZScSeShSjSmSoSqSrStSuSwSxSySzS-S_T0T1T2T2T3T4T4T5T5T5T6T6T6T7T7T7T7T8T8T8T8T8T8T8T8T8T9T9T9T9T9T9T9T9T9T9T9T9T9T9T9TATATATATATATATATBTBTBTBTBTCTCApB2CVETGOI5JWKjLjMZNHNvOSOwPLPiQ1QKQbQqR2RERQRaRjRsR-S5SCSISNSSSXScSgSjSnSqStSwSyS_T1T3T5T6T8T9TBTCTDTETFTGTHTITITJTJTKTLTLTLTMTMTMTNTNTNTNTOTOTOTOTOTOTOTOTOTPTPTPTPTPTPTPTPTPTPTPTPTPTPTPTPTQTQTQTQTQTQTQTQTRTRTRTRTRTSTSBOB2BzDhFdHQI-KILOMKN6NoONOuPLPkQ5QPQhQxRARNRZRkRuS1S9SHSOSUSaSgSlSpStSxS_T2T5T8TBTDTGTITKTLTNTPTQTRTTTUTVTWTWTXTYTZTZTaTaTbTbTcTcTcTdTdTdTdTeTeTeTeTeTeTeTeTeTfTfTfTfTfTfTfTfTfTfTfTfTfTfTfTfTfTgTgTgTgTgTgTgTgThThThThThTiTiBLBiD3EtGjIOJpL0M1MvNeOHOrPKPlQ7QTQmR2RHRVRiRuS2SCSLSTSaShSnStSyT1T5T9TDTHTKTNTQTSTVTXTZTbTcTeTfThTiTjTkTlTmTnToToTpTqTqTrTrTsTsTsTtTtTtTtTtTuTuTuTuTuTuTuTuTvTvTvTvTvTvTvTvTvTvTvTvTvTvTvTvTvTvTwTwTwTwTwTwTwTwTxTxTxTxTxTyTyBsBkCeEDG1HlJHKbLiMfNSO9OlPHPlQ9QWQrR7RORdRqS1SCSMSVSeSmStSzT3T9TETJTNTRTVTYTbTeThTjTmToTqTrTtTvTwTxTzT-T_U0U1U1U2U3U3U4U5U5U5U6U6U6U7U7U7U7U8U8U8U8U8U8U8U8U9U9U9U9U9U9U9U9U9U9U9U9U9U9U9U9U9U9U9UAUAUAUAUAUAUAUAUBUBUBUBUBUCUCC0CTDjFNH6IjK7LKMMNEN_OfPDPjQ9QYQuRCRURkRyS9SLSWSgSpSxT3T9TGTMTRTWTbTfTjTmTpTtTvTyT-U1U3U5U6U8U9UBUCUDUEUFUGUHUIUJUJUKUKULULUMUMUMUNUNUNUNUOUOUOUOUOUOUOUOUPUPUPUPUPUPUPUPUPUPUPUPUPUPUPUPUPUPUPUPUQUQUQUQUQUQUQUQURURURURURUSUSCSCXDQEsGVI7JcKvM0MzNoOWP7PgQ8QZQxRGRZRqS3SHSUSfSqSzT6TETLTSTYTeTjToTsTwT-U2U5U8UBUDUFUIUKULUNUPUQUSUTUUUVUWUXUYUYUZUaUaUbUbUcUcUcUdUdUdUdUeUeUeUeUeUeUeUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUfUgUgUgUgUgUgUgUgUhUhUhUhUhUiUiD0CpDLEUF-HaJ5KSLeMgNZOLP0PbQ6QZQyRJRdRwSASPScSpS-T8THTPTXTeTlTrTwT_U4U8UCUGUJUMUPUSUUUXUZUbUcUeUgUhUiUjUlUmUmUnUoUpUpUqUrUrUsUsUsUtUtUtUtUuUuUuUuUuUuUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUvUwUwUwUwUwUwUwUwUwUxUxUxUxUxUyUyDDDSEJFbH4IaJ-LFMLNJO8OsPVQ2QXQzRLRhR-SGSWSkSxT7TITRTaTjTqTxU1U7UCUHUMUQUUUXUbUeUgUjUlUoUqUsUtUvUwUyUzU-U_V0V1V2V3V3V4V5V5V6V6V6V7V7V7V8V8V8V8V8V8V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9V9VAVAVAVAVAVAVAVAVAVAVAVBVBVBVBVBVCVCVCDkDlEJFMGhI7JXKqL-N0NvOhPNPzQUQyRMRkS2SLScSrT3TGTRTcTlTuU0U7UEUKUPUUUZUeUiUlUpUsUvUyU-V1V3V5V7V8VAVBVDVEVFVGVHVIVIVJVKVKVLVMVMVMVNVNVNVOVOVOVOVOVPVPVPVPVPVPVPVPVPVPVPVPVPVPVPVPVPVQVQVQVQVQVQVQVQVQVQVQVQVQVQVQVQVQVRVRVRVRVRVSVSVSVSE9EVFIGRHmJ7KQLdMiNfOUPDPsQQQwRMRlS6SQSiSyTBTOTaTlTvU3UBUJUQUWUcUiUnUrUwU-V1V5V8VAVDVGVIVKVMVOVPVRVSVTVVVWVXVYVYVZVaVbVbVcVcVdVdVdVeVeVeVeVfVfVfVfVfVfVfVfVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVgVhVhVhVhVhVhVhViViViViVjEfEqFPGLHVInK3LGMNNNOGP2PkQKQtRLRmS8STSnT2TITWTjTvU3UDUMUUUcUjUpUvU-V3V7VCVFVJVMVPVSVVVXVZVbVdVfVgViVjVkVlVnVoVoVpVqVrVrVsVsVtVtVuVuVuVuVvVvVvVvVvVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVwVxVxVxVxVxVxVxVxVxVxVyVyVyVyVyVzVzFGFfGOHOIYJlKxM3N5O0OrPaQEQoRJRmS9SWSrT8TOTeTrU2UDUNUXUgUnUvU_V5VBVGVLVPVUVXVbVeVhVkVmVoVqVsVuVwVxVzV-V_W0W2W2W3W4W5W5W6W7W7W8W8W8W9W9W9W9WAWAWAWAWAWAWAWAWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWCWCWCWCWCWCWDWDWDWDWDFnG2GbHQIQJXKgLnMpNnOePPQ6QjRFRkSASYSvTCTUTkTzUAUMUXUhUrUzV5VCVIVOVUVZVdViVmVpVtVwVzV_W2W4W6W8WAWBWDWEWFWHWIWJWJWKWLWMWMWNWNWOWOWPWPWPWQWQWQWQWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWRWSWSWSWSWSWSWSWSWSWSWSWSWTWTWTWTWTWUWUWUGWGwHaIRJQKULYMaNXOQPEPyQcRBRiS9SaSxTGTZTrU4UIUVUhUsU_V8VGVOVVVbVhVmVrVwV-W2W5W9WCWEWHWJWLWNWPWRWTWUWVWXWYWZWaWbWbWcWdWdWeWfWfWfWgWgWgWhWhWhWhWhWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWiWjWjWjWjWjWjWjWjWjWkWkWkWkWkWlWlH4HMHtIaJRKNLNMNNKODP2PpQUR5ReS8SaSzTKTeTwUBUQUeUqV0VAVJVSVaVhVoVuV-W3W8WCWGWKWNWRWUWWWZWbWdWfWhWjWkWmWnWoWpWqWrWsWtWtWuWvWvWwWwWxWxWxWxWyWyWyWyWyWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzWzW-W-W-W-W-W-W-W-W-W_W_W_W_X0X0HuIGIrJZKOLIMEN9O2OtPfQMQ_RaS5SZS-TMTiT_UHUXUmUzV9VKVUVdVmVuV_W5WBWHWMWQWVWZWcWgWjWmWoWrWtWvWxWzW-X0X1X2X4X5X6X7X7X8X9X9XAXBXBXBXCXCXCXDXDXDXDXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXEXFXFXFXFXFXFXFXFXFXGXGXGXGXGXHXHIVImJCJoKWLJMAN2NvOkPWQEQvRVS2SYS-TOTlU4UNUeUtV6VIVUVfVpVyW4WBWIWOWUWaWfWjWnWrWvWyW_X2X4X7X9XBXDXFXGXIXJXKXLXMXNXOXPXQXQXRXSXSXTXTXTXUXUXUXUXVXVXVXVXVXVXVXVXVXVXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXWXXXXXXXXXXXXXYXYXYJLJgK9KlLRMCM_NpOcPOQ6QoRQR-SWS-TPTnU8USUkU-VEVRVeVpVzW7WGWOWVWcWiWoWtWyX0X4X8XBXFXIXKXNXPXRXTXVXXXYXaXbXcXdXeXfXgXhXiXiXjXjXkXkXlXlXlXlXmXmXmXmXmXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXnXoXoXoXoXoXoXoXpXpXpXpXpXqJ_KEKbL4LfMKN2NoOYPIQ0QiRLRwSTSyTPTpUBUWUpV5VLVaVnVzW8WIWRWaWiWpWvW_X5XAXFXJXNXRXUXXXaXdXfXiXkXmXnXpXqXsXtXuXvXwXxXyXzXzX-X_X_Y0Y0Y0Y1Y1Y1Y2Y2Y2Y2Y2Y2Y2Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y3Y4Y4Y4Y4Y4Y4Y5Y5Y5Y5KsL6LVLzMXNANrOYPFPyQdRGRsSQSxTPTqUDUaUuVBVSViVwW7WIWTWdWmWuX0X7XDXJXPXTXYXcXgXkXnXqXtXwXyX-Y0Y2Y4Y5Y7Y8Y9YBYCYDYDYEYFYGYGYHYHYIYIYIYJYJYJYKYKYKYKYKYKYKYKYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYLYMYMYMYMYMYNYNYNYNLXLjL_MNMrNON-OcPGPxQaRDRpSNSvTOTrUFUdUyVGVYVpW2WGWSWeWoWyX5XDXKXRXXXdXiXnXsXwX-Y1Y4Y7YAYDYFYHYJYLYNYOYQYRYSYTYUYVYWYXYXYYYZYZYaYaYaYbYbYbYcYcYcYcYcYcYcYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYdYeYeYeYeYeYeYfYfYfYfMMMZMsNENhOBOlPMPzQaRBRnSLStTNTrUGUfV0VLVeVwWAWOWcWoWzX7XHXPXXXfXlXrXxY0Y5Y9YDYHYKYOYRYTYWYYYaYcYeYfYhYiYkYlYmYnYoYpYpYqYrYrYsYsYtYtYtYuYuYuYuYuYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYvYwYwYwYwYwYwYwYxYxYxYxYyN3NBNONhO2OUOzPVQ3QdRCRnSKSsTNTrUHUhV3VPVkW0WHWXWlWyX8XJXTXcXkXsXzY4YAYFYKYPYTYXYbYeYhYkYnYpYrYtYvYxYzY-Y_Z1Z2Z3Z4Z5Z5Z6Z7Z7Z8Z8Z9Z9ZAZAZAZAZBZBZBZBZBZBZBZCZCZCZCZCZCZCZCZCZCZCZCZCZCZCZBZBZBZBZBZBZBZBZBZBZBZCZCZCZCZCZCZCZCZCZCZCZDZDZDZDZDZEZEZENsN_OCOVOrPFPjQDQkRGRpSLStTNTrUIUjV6VTVoW6WOWfWuX5XIXUXeXoXxY3YBYIYOYUYaYfYjYnYrYvYyY_Z2Z4Z7Z9ZBZDZFZGZHZJZKZLZMZNZOZPZPZQZRZRZRZSZSZTZTZTZTZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZUZVZVZVZVZVZVZVZWZWZWZWZWZXZXOaOeOnO-PGPcP_QRQuRORuSOSuTOTsUJUlV9VXVtWBWUWmX0XFXSXeXqX-Y8YHYPYWYdYjYpYuYzZ2Z6Z9ZDZGZJZMZOZRZTZVZXZYZaZbZcZeZfZgZgZhZiZjZjZkZkZlZlZlZmZmZmZmZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnZnPJPOPYPlQ0QLQiR6RYS0SUSyTRTvULUnVBVaVxWGWaWtX8XNXbXpX_YAYKYTYcYkYrYyZ2Z8ZDZIZMZQZUZXZbZdZgZjZlZnZpZrZsZuZvZwZxZyZzZ-Z_a0a0a1a1a2a2a3a3a3a3a4a4a4a4a4a4a4a4a5a5a5a5a5a5a5a5a5a4a4Q1Q2Q7QHQUQkR2RORnSBSdT3TWTyUOUqVEVdV_WLWgWzXFXVXkXyY9YLYWYgYpYyZ4ZBZHZNZTZYZdZhZlZpZsZvZyZ_a1a3a5a7a9aAaCaDaEaFaGaHaIaJaJaKaLaLaLaMaMaMaNaNaNaNaOaOaOaOaOaOaOQjQlQrQ-RBRRRjS2SPSoTCTdU2UTUtVHVgW2WPWlX3XLXdXtY6YKYWYiYtZ0Z9ZIZPZXZdZjZoZtZya0a4a8aBaEaHaJaMaOaQaSaTaVaWaXaZaaaaabacadadaeafafafagagagahahahahRRRPRRRXRgRsS6SNShT1TOTmU9UZUzVMVlW7WUWqX8XSXkX_YFYTYhYtZ3ZDZNZWZeZmZsZza3a8aDaIaMaQaTaWaZacaeahajalamaoaparasatauavawawaxayayazazaza-S4S3S5SBSKSWSlT0TITdTzUKUhV3VSVqWBWYWuXEXYXrY6YNYcYrZ2ZEZPZaZjZsZ-a6aDaJaPaUaZadahalapasavaxa-b0b2b4b5b7b8b9bBbCbDbDbEbFbFbGSiShSkSqSzT9TNTcTuUCUWUsVCVZVwWHWeW-XJXdXxYDYVYlY-ZCZPZbZmZxa4aDaLaSaZafalaqavazb1b5b8bBbEbHbJbLbNbPbQbSbTbUbVbWbXbYTMTITJTMTSTbTmTzUCUTUlV3VNViW2WOWkX3XPXjY1YKYcYtZ7ZMZaZnZya7aIaRaaaiapawb0b5bAbFbJbNbRbUbXbabcbfbhbjbkbmbnbobpTxTuTvTzU3UBUMUYUnV1VIVaVuWCWWWrXAXVXpY7YQYjY-ZFZVZjZxa8aKaVafaoaxb3bAbGbMbSbXbcbgbkbnbqbtbwbyb-c0c2c4UUUTUUUYUeUmUwV6VKVZVqW5WNWhW-XIXcXwYEYXYqZ6ZNZdZta5aJaVahasb0b9bIbQbXbdbjbpbubyc0c4c7cAcDcGcIcKV5V1V0V2V6VCVKVUVgVtW5WKWbWtX9XRXkY2YLYeYwZDZUZlZ_aEaTagatb3bDbNbXbfbnbub-c4cAcEcJcNcQcUcXcZVcVZVZVbVfVlVtW1WCWOWcWrX4XLXcXuYAYTYlZ2ZKZbZta7aNacaqb2bEbQbbblbuc0c8cFcLcRcWcbcfcjcncqW6W4W5W7WBWHWPWYWjWvX6XKXZXpY3YKYcYtZ9ZRZjZ-aFaVala-bCbPbcbnbyc6cFcOcVcccicoctcyd0WcWbWbWeWiWoWwX3XDXOXbXoY1YGYWYmZ1ZIZZZqa5aMadatb6bLbZbmbzc9cJcTccclcsczd3d9dEX5X4X5X8XDXJXQXZXjXuY4YGYUYjYyZBZRZiZyaDaTaka-bEbTbibwc7cKcWcgcqczd6dDdKdQXZXZXaXeXiXoXwY2YBYMYXYkYxZ9ZNZcZra5aLabarb5bLbbbqc2cHcUcgcsd1dBdKdSdaY0Y1Y3Y6YBYHYOYWYgYqY_ZBZNZaZoa0aFaUajazbCbSbhbxcAcOcccqd1dCdNdXdgYTYUYWYaYfYlYsY-Z7ZHZSZdZpZ_aDaQaeasb5bKbZboc1cGcVcjcxd9dMdYdjYvYxY-Z2Z7ZDZKZSZaZkZua3aEaQadaqb1bEbSbgbuc7cLcacod1dFdTdhZLZNZQZUZaZgZnZua1aAaKaUafaqb0bCbPbcboc0cDcQcecsd4dIdXdnZmZpZsZxa0a6aDaLaTacalavb3bEbPbbbmbyc8cKcWcicvd5dIdXaBaEaIaMaSaYafamaub1bAbKbTbdbobyc7cHcScccncxd5dEdOabaeajaoata-b4bCbKbSbbbkbtc0cAcJcScbckctc-d5d9d6cta_b3b7bCbIbPbWbdblbtb_c7cGcOcXcfcncuc-d4d7d6c-cnbObTbYbdbjbqbwc2c9cHcPcXcecmctc-d4d8dBdBd7cxcjcYbnbsbxc1c7cEcLcScZchcocvd0d7dCdHdKdLdJdBc-ckcWcKcAcFcLcRcYceclcsc-d5dBdIdOdTdXdZdYdUdKd4cncXcJcZcfclcrcyd3dAdHdNdUdadgdkdodpdodidWdDcucccLc6cxd1d8dFdMdTdadhdndtdze1e4e5e3dzdldQd3cjcQc9budJdQdXdedldtd-e4eBeGeLeOePeNeGe2dgdGcucYcFbybfdidpdwe2e9eHeOeUeaegejelejeceOd-dWd5cjcNc2bjeBeJeReZeheoeue-f3f5f4e_eneNdqdKcwcXcAbqbSeaeierezf5fCfJfOfSfTfPfEeqeBddd9ckcLbzbZb9eyf5fEfNfVfdfjfofrfqfjfMeedxdQczcYc8bjbHaofVfefnfwg2g9gEgGgCf-fEeJdidDcncMbvbSayfug2gCgMgUgbggghgcg8ele0dVd1cbc7bfb7aZgTgegogxh2h8hAh6fCeLdmdIcrcNbtbLama7h4hFhPhYhfhmece2dYd5cdc8bba_aMZdhjhvi4ekeGdodLcucPbsbHadZueNd_dad8cgc8bZavaBZMeLe6dmdNcwcQbsbDaVZhYne6dudZd9cic9bYara2Z8Y8dzdvdgdLcxcSbtbBaQZXYYdpdjdUd8cicAbYaoZxYzXtdadedXdHcvcSbtbAaMZQYMXAdSdTdKd3cgcAbXamZtYrXhWOdJdId8crcQbsb9aKZLYDWzdAd7cxcbc7bWalZqYmXYWBd0cxcicLbpb8aIZIY8WqcrckcTc2bTajZpYjXTW3cfcWcCbkb5aHZGY5WlVFcGbwbOahZnYhXQV-b_bcb0aEZFY3WibGacZkYgXOa9ZCY2cDbdava5ZFYOXXWjVwVBUVTtTISmSHRsRTR6QoQVQFQ0PoPbPQPFP5OyOpOgOYOQOJOBO4NzNtNmNgNaNUNONINDN7N2MzMuMpMkMgMbMXMTMOMKMHMDM9cObnb3aGZPYYXhWsW3VJUcTzTMSpSJRsRSR4QkQRQ9PvPgPSPGP4OwOmOcOTOKOCO4NyNqNjNcNVNONINBN5M_MvMpMkMeMZMUMPMKMFMAM6M1cZbxbDaPZZYhXqW-WBVQUiU2TQSsSLRsRRR2QhQMQ3PnPYPJP6OvOkOZOPOFO6NzNqNiNaNSNLNDN6M_MuMnMhMbMUMOMJMDM7M2LzdBcic4bMaYZhYqXyX6WIVXUoU6TUSvSMRsRPQ_QcQGPyPfPPP9OxOjOXOMOBO0NtNjNaNRNJNBN3MxMpMhMaMTMMMFM9M2LyLsdLcrcDbUagZpYyY4XDWPVdUtUBTXSwSNRsRNQxQXQAPqPXPFO-OlOXOKO7NyNnNdNTNJNAN1MuMmMdMVMNMFM7M0LvLndTczcLbcaoZxZ3YBXKWVViUyUETaSySNRqRLQtQSQ3PiPNP4OoOYOJO5NuNiNXNMNBN1MuMkMbMSMJMAM2LvLndbd5cSbjava2ZAYHXQWaVnV0UHTcSzSMRpRHQpQMPyPaPDOvOcOKO4NsNeNRNFN4MvMkMaMQMHM7L-LqdjdCcZbpa_a8ZGYNXWWgVrV4UKTdSzSLRmREQjQFPpPQP2OiOOO5NqNaNMN8MyMmMbMQMGM6LxdqdIcfbvb5aEZMYTXbWkVvV7UMTeSzSKRjR9QdQ8PgPFOrOUO8NqNYNHN1MpMdMRMGM5LxdwdOclb_bBaKZRYYXgWpVzVAUOTfSySIRgR4QXP_PWP3OdOENsNWNCMwMfMQMDM2Lve0dUcqc4bGaPZWYdXkWsW0VCUPTfSxSFRcQ-QPPrPKOrONNxNXN9MpMTMALuLceVe5dZcvc9bLaTZbYhXoWwW3VEUQTfSvSCRXQtQGPhP7ObO5NcN9MjMILtLTL1ebeAddczcDbPaYZfYlXsWzW5VFURTeStS8RRQmQ6PUOuOJNlNCMhM9LeL7KcegeFdid1cHbTacZjYpXvW_W7VGUQTcSqS3RKQcPwPFOcNzNLMkM7LVKuKIJjeleJdmd5cLbXafZmYsXyX2W9VGUQTaSmRzRCQSPjO_OHNaMtMBLUKoK6JSepeNdpd9cPbaajZpYvX-X3WAVGUOTXShRtR3QGPTOhNvN7MLLZKoK2JJIceteQdsdCcSbdamZsYxY0X5WAVGUMTUScRkQuQ1PBOKNUMdLmKwK5JHIVHlexeUdwdFcVbgapZvY-Y2X6WAVFUKTPSVRbQhPmOsNxM_M4L9KGJNIWHhe-eXdydIcXbjarZxZ0Y3X7WAVDUGTJSMRPQRPTOUNUMULVKXJaIfHlGsf1ead_dKcablauZzZ2Y5X7W9VAUCTCSCRBQ9P6O3M_LyKvJuIuHwGyG0f4ede2dNccboawZ_Z3Y5X7W7V7U6T4S0QxPrOjNcMULOKIJEIBHAG9F9efe4dPcfbqaya1Z4Y6X6W5V3T_SvRoQePTOIN7LyKpJhIaHUGPFLeie7dRchbsa-a3Z6Y6X5W2UzTsSiRWQIP3NqMcLPKDJ3HvGmFdEVeke9dUcjbvb0a5Z6Y6X3V-UsThSSRBPvOdNLM5KrJdIQHDG0EqDeeneBdWcmbxb2a6Z7Y5X1VvUjTTS9QqPUO9MrLZKHJ0HmGWFGD_CkepeEdZcobzb4a8Z8Y4WzVoUXTBRpQQP1NgMLL0JiIOH5FoEUD9eseGdbcrc0b7a9Z8Y3WvVeUHSsRPPzOZNBLpKSJ6HmGPF2DgCGeJdecuc3b9aBZ9Y1WoVRTzSSQzPWO4MgLHJuIVH6FiEHCqBLeMdhcxc6bCaDZ9X-WeV8TaS0QVP1NbM9KkJJHuGSE-DUByAOePdlc_cAbGaGZAXvWPUlT6RYQ0OYN4LeKBIkHFFmEECgB2dpd3cFbKaKZBXnW1UGScR2PXO2MaL5JdI7GbF2DSBpA5dud9cKbRaQZDXVVUTjS5QYP1NYM2KYJ1HVFwEJCeAv95dFcSbaaaZHWrUrT9RaQ2OXN1LWJ-IRGsFEDYBo9z81ccbmasYIV-UCSbR2PXO0MVKzJQHqGCEWClAv8zWyVDTbS2QXP0NVLzKQIqHCFWDmBw9-7vXTW4UXT0RVP_OVM-LQJrIDGYEoCzB28_6nWgVLTvSRQzPUNzMRKtJGHbFtE3C9A77y5aX1VzUhTIRtQROyNRLuKIIfGyFADHBI996qWOVJU3SjRKPuOQMuLKJjI1GHERCUAO875eVmUhTTS9QnPLNtMLKlJ6HOFaDgBd9Q714MW2V9U5SuRbQEOoNJLmKAIUGjErCsAk8P5rVUUaTWSKR1PgOFMlLBJYHqG0E5C09n7K4bUvT_SxRlQTP6NgMAKbIwH9FIDIB88n6A3EV5ULTQSMRBPvOYN5LaJzIGGTEXCSAC7j4x1nUYTnSrRnQcPKNyMVKzJKHbFkDkBa9C6a3cT_TCSGRCQ0OkNMLuKKIfGtEzCvAe895M2CTRSdRhQcPQO8MlLGJgHzG8EAC09f7144StS2R5Q0OqNXM7KcI-HFFNDKB58d5r2iRSQUPPOCMuLTJxIHGVEZCRA67W4b1HQrPtOnNZMEKoJEHYFjDjBW946M3HQEPEO8MvLZK6IWGnEuCqAX7-57ObNTMEKtJNHlF-E1Bu9W6r3sMoLXK9IeGzF8D8Av8R5gM5KpJPHsG8EGCB9u7JK3IdH2FIDMBD8qGCEPCPABbgbgbfcXcUcScPcOcMcKcIcHcFcEcCcBc9c8c6c5c4c2c1b_b-bzbxbwbubtbsbrbpbobnbmbkbjbibhbgbfbebdbcbbbabZbYbXbWbWbVbUbTbTbSbRbRbQbQbPbPbObObNbNbMbMbMbLbLbLbKbKbKbKcBc8c5c3c1b_b-bzbybxbvbubtbsbrbqbpbobnblbkbjbibgbfbebdbbbabZbYbWbVbUbTbSbRbPbObNbMbLbKbJbIbHbGbFbEbDbDbCbBbAb9b9b8b7b7b6b6b5b4b4b3b3b3b2b2b1b1b1b0b0b0b0a_a_a_bjbfbdbbbabZbZbYbYbXbXbXbWbWbVbUbUbTbSbRbQbPbObNbMbLbKbJbIbGbFbEbDbCbBb9b8b7b6b5b4b3b2b1b0a_a-azayaxawavauauatasararaqapapaoananamamalalakakakajajaiaiaiaiahahahahahb9b6b5b4b4b5b5b6b6b7b7b7b8b8b8b7b7b7b6b6b5b4b4b3b2b1b0a_a-azayaxawavauatasaqapaoanamalakajaiahagafaeaeadacabaaaZaZaYaXaWaWaVaVaUaTaTaSaSaRaRaQaQaQaPaPaPaOaOaOaNaNaNaNaNabaYaYaYaZabadaeagaiajakalamamanananananamamalalakajajaiahagafaeadacabaaaZaYaXaWaVaUaTaSaRaQaPaOaNaMaLaKaKaJaIaHaGaGaFaEaDaDaCaBaBaAaAa9a9a8a8a7a7a6a6a6a5a5a5a5a4a4a4a4a4a3Z_ZzZzZ_a1a4a7aAaDaGaIaKaMaNaPaQaQaRaRaSaSaSaRaRaRaQaQaPaOaOaNaMaLaKaJaIaHaGaFaEaDaCaBaAa9a8a7a6a6a5a4a3a2a1a0Z_Z_Z-ZzZyZyZxZwZwZvZuZuZtZtZsZsZrZrZqZqZpZpZpZoZoZoZoZnZnZnZnZnZmZNZNZPZTZXZcZgZkZoZsZvZyZ-a1a2a4a5a6a7a7a7a8a8a7a7a7a6a6a5a5a4a3a2a1a1a0Z_Z-ZzZyZxZwZvZuZtZsZrZqZpZpZoZnZmZlZkZjZjZiZhZgZgZfZeZdZdZcZcZbZaZaZZZZZZZYZYZXZXZXZWZWZWZVZVZVZVZUZUZUZUYnYmYoYsYyZ2Z8ZEZKZPZTZXZbZeZgZjZlZmZnZoZpZqZqZqZqZqZqZqZpZpZoZoZnZmZlZlZkZjZiZhZgZfZeZdZcZbZbZaZZZYZXZWZVZUZTZTZSZRZQZPZPZOZNZNZMZLZLZKZJZJZIZIZHZHZGZGZFZFZFZEZEZEZDZDZDZDZDZCZCZCZCY9Y9YDYKYSYaYhYpYvZ0Z5ZAZEZIZLZOZQZSZTZVZWZWZXZXZYZYZYZXZXZXZWZWZVZUZUZTZSZRZQZQZPZOZNZMZLZKZJZIZHZHZGZFZEZDZCZBZBZAZ9Z8Z7Z7Z6Z5Z5Z4Z3Z3Z2Z2Z1Z0Z0Y_Y_Y_Y-Y-YzYzYzYyYyYyYyYxYxYxYxYxYwYwXXXZXfXoXyY6YFYOYWYdYjYpYuYyZ0Z3Z6Z8ZAZBZDZEZEZFZFZGZGZGZFZFZFZEZEZDZCZCZBZAZ9Z9Z8Z7Z6Z5Z4Z3Z2Z2Z1Z0Y_Y-YzYyYxYxYwYvYuYtYtYsYrYqYqYpYoYoYnYnYmYmYlYlYkYkYjYjYiYiYiYhYhYhYgYgYgYgYgYfYfYfYfWwW-X6XHXSXeXpXzY6YFYMYSYYYdYhYlYoYqYtYvYwYxYyYzY-Y-Y-Y-Y-Y-Y-YzYzYyYyYxYwYwYvYuYtYsYrYrYqYpYoYnYmYlYkYkYjYiYhYgYfYfYeYdYcYbYbYaYZYZYYYXYXYWYWYVYUYUYTYTYTYSYSYRYRYRYQYQYQYPYPYPYPYPYPYOYOYOWOWKWOWYWlWzXAXNXZXjXtX_Y6YCYIYNYRYUYXYaYcYeYfYgYhYiYjYjYjYjYjYjYjYiYiYhYhYgYfYeYeYdYcYbYaYaYZYYYXYWYVYUYUYTYSYRYQYPYPYOYNYMYLYLYKYJYJYIYHYHYGYFYFYEYEYDYDYCYCYBYBYBYAYAYAY9Y9Y9Y9Y8Y8Y8Y8Y8Y8Y8VqVkVpV_WDWTWjWxX8XKXVXeXmXtXzY3Y7YBYFYHYKYMYOYPYQYRYSYSYSYTYTYSYSYSYRYRYQYQYPYPYOYNYMYMYLYKYJYIYHYGYGYFYEYDYCYBYAYAY9Y8Y7Y6Y6Y5Y4Y3Y3Y2Y1Y1Y0Y0X_X-X-XzXzXyXyXxXxXxXwXwXwXvXvXvXvXuXuXuXuXuXuXtXtV9VEVRVhVzWFWVWkWxX7XHXQXYXfXlXqXuXyX_Y2Y4Y6Y8Y9YAYBYCYCYCYCYCYCYCYCYBYBYAYAY9Y8Y8Y7Y6Y5Y4Y4Y3Y2Y1Y0X_X-X-XzXyXxXwXvXvXuXtXsXsXrXqXpXpXoXnXnXmXlXlXkXkXjXjXiXiXhXhXhXgXgXgXfXfXfXfXeXeXeXeXeXeXdXdUcUfUtV9VTVmW2WJWYWlWwX4XDXKXRXXXbXgXjXmXpXrXtXuXwXxXxXyXyXzXzXzXyXyXyXxXxXwXwXvXuXuXtXsXrXqXqXpXoXnXmXlXlXkXjXiXhXgXgXfXeXdXcXcXbXaXZXZXYXXXXXWXWXVXVXUXTXTXTXSXSXRXRXQXQXQXQXPXPXPXPXOXOXOXOXOXOXOU4U5UIUcUxVHVbVtW8WMWZWkWuX0X7XDXJXOXRXVXYXaXcXeXfXhXiXiXjXjXjXjXjXjXjXiXiXhXhXgXfXfXeXdXcXcXbXaXZXYXXXXXWXVXUXTXSXSXRXQXPXOXOXNXMXLXLXKXJXJXIXHXHXGXGXFXEXEXDXDXDXCXCXBXBXBXAXAXAXAX9X9X9X9X9X8X8X8X8TbTYTkU2UPUnV7VSVkV-WCWOWYWiWqWwX0X5XAXEXHXKXMXOXPXRXSXTXTXUXUXUXUXUXUXTXTXTXSXRXRXQXPXPXOXNXMXMXLXKXJXIXHXGXGXFXEXDXCXBXBXAX9X8X7X7X6X5X5X4X3X3X2X1X1X0X0W_W_W-W-WzWzWyWyWyWxWxWxWxWwWwWwWwWvWvWvWvWvWvTAT1TATUTsUGUeU_VJVbVqW1WDWNWWWdWkWpWuWzX0X3X6X8XAXBXCXDXEXFXFXFXFXFXFXFXEXEXEXDXCXCXBXAXAX9X8X7X6X6X5X4X3X2X1X0X0W_W-WzWyWyWxWwWvWuWuWtWsWsWrWqWqWpWoWoWnWnWmWmWlWlWkWkWjWjWjWiWiWiWhWhWhWhWhWgWgWgWgWgWgSZSdSvTJTkU9UXUtVBVSVhVtW2WCWKWRWYWdWhWlWpWsWuWwWyWzW-W_X0X0X1X1X1X1X0X0X0W_W_W-W-WzWyWyWxWwWvWuWuWtWsWrWqWpWoWoWnWmWlWkWjWjWiWhWgWgWfWeWdWdWcWbWbWaWaWZWYWYWXWXWWWWWVWVWVWUWUWUWTWTWTWSWSWSWSWSWSWRWRWRWRS9S6SLSkTBTeU3URUmV3VJVXVjVuW1W9WGWLWRWVWZWcWeWhWiWkWlWmWnWoWoWoWoWoWoWoWoWnWnWmWmWlWkWkWjWiWhWhWgWfWeWdWcWcWbWaWZWYWXWWWWWVWUWTWSWSWRWQWPWPWOWNWNWMWLWLWKWKWJWJWIWIWHWHWGWGWGWFWFWFWEWEWEWEWDWDWDWDWDWDWDWDRpReRpSASeT6TZT-ULUgUyVBVOVaVkVsV-W4WAWEWIWMWPWRWTWVWXWYWZWZWaWaWaWaWaWaWaWaWZWZWYWXWXWWWVWVWUWTWSWRWRWQWPWOWNWMWLWLWKWJWIWHWGWGWFWEWDWCWCWBWAWAW9W8W8W7W6W6W5W5W4W4W3W3W2W2W2W1W1W0W0W0W0V_V_V_V_V_V_V-V-V-V-RbRFRIRcS3SZT3TVTvUGUZUqV3VFVQVaViVpVvV-W2W6W9WCWEWGWIWJWKWLWMWMWMWNWNWMWMWMWMWLWLWKWJWJWIWHWGWGWFWEWDWCWBWBWAW9W8W7W6W5W5W4W3W2W1W0W0V_V-VzVzVyVxVxVwVvVvVuVuVtVsVsVrVrVrVqVqVpVpVpVoVoVoVnVnVnVnVnVmVmVmVmVmVmQyQrR4RVS0SXT0TSTrUAUTUjUwV6VHVPVXVeVjVoVsVwVzW0W2W3W5W6W7W8W8W9W9W9W9W9W8W8W8W7W7W6W5W5W4W3W2W2W1W0V_V-VzVyVyVxVwVvVuVtVsVsVrVqVpVoVoVnVmVlVlVkVjViViVhVhVgVfVfVeVeVdVdVcVcVcVbVbVaVaVaVaVZVZVZVZVYVYVYVYVYVYVYQlQTQaQyRSR-SVS-TPTmU5UMUbUoU-V7VFVNVTVYVdVhVkVnVpVrVtVuVvVwVxVxVxVyVyVxVxVxVwVwVwVvVuVuVtVsVrVrVqVpVoVnVmVlVlVkVjViVhVgVfVeVeVdVcVbVaVaVZVYVXVXVWVVVUVUVTVTVSVRVRVQVQVPVPVOVOVOVNVNVMVMVMVMVLVLVLVLVKVKVKVKVKVKVKQCQ8QQQuRRR-SVSyTMTiT_UGUUUgUrU-V6VCVIVNVRVVVYVbVdVfVgVhViVjVkVkVkVkVkVkVkVjVjVjViVhVhVgVfVeVeVdVcVbVaVZVZVYVXVWVVVUVTVSVRVRVQVPVOVNVMVMVLVKVJVJVIVHVHVGVFVFVEVEVDVCVCVBVBVBVAVAV9V9V9V8V8V8V7V7V7V7V7V6V6V6V6V6V6Q2PoPxQLQtRRR-SUSwTITdTvU9UMUYUiUqUyV2V7VCVGVJVMVPVRVSVUVVVWVWVXVXVXVXVXVXVXVWVWVVVVVUVTVSVSVRVQVPVOVOVNVMVLVKVJVIVHVGVGVFVEVDVCVBVAVAV9V8V7V6V6V5V4V4V3V2V2V1V0V0U_U_U-U-UzUzUyUyUyUxUxUwUwUwUwUvUvUvUvUvUvUuUuUuUuQ1PZPXPrQKQvRTR_STSuTFTZTqU2UFUQUZUhUoUuUzV1V5V8VBVDVFVGVHVIVJVKVKVKVKVKVKVKVJVJVIVIVHVHVGVFVEVEVDVCVBVAV9V8V7V6V6V5V4V3V2V1V0U_U-U-UzUyUxUwUwUvUuUtUtUsUrUrUqUpUpUoUoUnUnUmUmUlUlUkUkUjUjUjUiUiUiUiUiUhUhUhUhUhUhUhUhPTPEPOPpQMQxRVS0SSSrTBTUTkTxU7UHUQUXUeUjUoUsUwUzU_V1V3V4V5V6V7V7V7V8V8V7V7V7V6V6V5V5V4V3V3V2V1V0U_U-U-UzUyUxUwUvUuUtUsUrUqUqUpUoUnUmUlUkUkUjUiUhUgUgUfUeUeUdUcUcUbUbUaUZUZUYUYUXUXUXUWUWUWUVUVUVUUUUUUUUUUUTUTUTUTUTUTPUP2P1PKPqQPQ-RXS0SRSpT7TPTeTqU0U9UHUOUUUZUeUhUlUnUpUrUtUuUvUwUwUxUxUxUxUxUwUwUvUvUuUuUtUsUrUrUqUpUoUnUmUlUkUjUjUiUhUgUfUeUdUcUbUaUZUZUYUXUWUVUUUUUTUSUSURUQUPUPUOUOUNUMUMULULUKUKUKUJUJUIUIUIUHUHUHUHUGUGUGUGUGUGUGUGUGO_OnOxPLPuQUR2RZS0SQSmT3TJTXTjTuU1U8UFUKUPUTUXUZUcUeUgUhUiUjUkUkUkUkUkUkUkUkUjUjUiUhUhUgUfUeUeUdUcUbUaUZUYUXUWUVUUUTUSURURUQUPUOUNUMULUKUJUJUIUHUGUGUFUEUDUDUCUBUBUAUAU9U8U8U7U7U6U6U6U5U5U5U4U4U4U3U3U3U3U3U2U2U2U2U2U2P4OfOdOwPPPzQYR5RbS0SOSjS_TETRTcTmTuT_U5UAUFUJUMUOURUTUUUVUWUXUXUYUYUYUYUYUXUXUWUWUVUUUUUTUSURUQUQUPUOUNUMULUKUJUIUHUGUFUEUDUCUBUBUAU9U8U7U6U5U4U4U3U2U1U1U0T_T_T-TzTzTyTyTxTwTwTwTvTvTuTuTtTtTtTsTsTsTsTrTrTrTrTrTrTrTrTrOgOROaOzPVQ3QdR9RcS0SMSgSwT9TLTVTeTmTsTyU1U5U8UBUEUGUHUJUKUKULULUMUMUMULULULUKUKUJUIUIUHUGUFUEUDUDUCUBUAU9U8U7U6U5U4U3U2U1U0T_T-TzTyTxTxTwTvTuTtTsTsTrTqTpTpToTnTnTmTlTlTkTkTjTjTiTiThThTgTgTgTfTfTfTfTeTeTeTeTeTdTdTdTdTdOpOOOLOcP3PcQAQiRBRdR_SKScSsT3TETOTWTdTjToTtTxT-U0U3U4U6U7U8U9U9U9U9U9U9U9U9U8U8U7U6U6U5U4U3U2U1U0U0T_T-TzTyTxTwTvTuTtTsTrTqTpToTnTmTlTkTjTiThThTgTfTeTdTdTcTbTbTaTZTZTYTXTXTWTWTVTVTUTUTTTTTTTSTSTSTRTRTRTRTQTQTQTQTQTQTQTQOTOEOLOhPAPjQGQnREReR-SISYSnSzT7TGTOTVTaTfTjTmTpTsTuTvTxTyTyTzTzTzTzTzTzTzTyTyTxTwTwTvTuTtTsTrTqTqTpToTnTmTlTkTjTiThTfTeTeTdTcTbTaTZTYTXTWTVTUTTTTTSTRTQTPTPTOTNTNTMTLTLTKTJTJTITITHTHTGTGTGTFTFTFTETETETDTDTDTDTDTDTDTDTCTCOhOGOBOPOoPJPrQMQrRGReRzSFSUSiStT1T9TGTMTRTWTZTcTfThTjTkTlTmTnTnTnTnTnTnTnTmTmTlTlTkTjTiThTgTgTfTeTdTcTbTaTZTXTWTVTUTTTSTRTQTPTOTNTMTLTKTKTJTITHTGTFTETETDTCTBTBTAT9T8T8T7T7T6T5T5T4T4T3T3T3T2T2T1T1T1T1T0T0T0T0T0S_S_S_S_S_S_P1OQOAODOWOyPSPzQSQuRIReRxSCSQScSnSwT1T8TDTITMTPTSTUTWTYTZTaTbTbTbTbTbTbTbTaTaTZTZTYTXTWTVTVTUTTTSTRTQTPTOTNTLTKTJTITHTGTFTETDTCTBTAT9T8T7T6T5T4T4T3T2T1T0S_S_S-SzSySySxSwSwSvSvSuSuStStSsSsSrSrSqSqSqSpSpSpSpSoSoSoSoSoSoSoSoSoOjOHOAOKOfP6PbQ4QXQyRJReRvS9SMSXSgSpSwT0T5T9TCTFTITKTMTNTOTPTPTQTQTQTPTPTPTOTOTNTMTLTLTKTJTITHTGTFTETDTCTBT9T8T7T6T5T4T3T2T1T0S_S-SzSySxSwSvSuStSsSrSqSqSpSoSnSmSmSlSkSkSjSiSiShShSgSgSfSfSeSeSdSdSdScScScSbSbSbSbSbSaSaSaSaSaSaP8OXOFOFOTOqPGPkQBQcQ-RKRdRtS5SHSRSaSiSoStSyT0T3T6T8TATBTCTDTDTETETETETDTDTDTCTBTBTAT9T8T7T6T5T4T3T2T1T0S_SzSySxSwSvSuStSsSrSqSpSoSnSlSkSjSjSiShSgSfSeSdScSbSbSaSZSYSYSXSWSWSVSUSUSTSTSSSSSRSRSQSQSPSPSPSOSOSOSOSNSNSNSNSNSNSNSNSNOwOTOIONOeO_PRPtQHQgR1RKRcRqS1SCSLSTSaSgSlSpSsSvSySzS_T0T1T2T2T2T2T2T2T1T1T0T0S_S-SzSySxSwSvSuStSsSrSqSpSoSmSlSkSjSiShSgSfSdScSbSaSZSYSXSWSVSUSTSSSRSQSQSPSOSNSMSMSLSKSJSJSISHSHSGSGSFSESESESDSDSCSCSBSBSBSBSASASASAS9S9S9S9S9S9S9PQOpOVOQOYOqPBPbP_QNQkR2RKRaRnRzS7SGSNSTSYScSgSjSmSoSpSqSrSsSsStStStSsSsSrSrSqSpSoSoSnSmSlSkSiShSgSfSeSdScSaSZSYSXSWSVSTSSSRSQSPSOSNSMSLSKSJSISHSGSFSESDSCSBSAS9S9S8S7S6S6S5S4S4S3S2S2S1S1S0S0R_R_R_R-R-RzRzRzRzRyRyRyRyRyRyRxRxRxRxPIOqObObOlP1PNPlQ6QTQnR4RKRYRkRvS2S9SGSLSQSUSXSaScSeSfSgShShShShShShSgSgSfSfSeSdScSbSaSZSYSXSWSUSTSSSRSQSOSNSMSLSKSISHSGSFSESDSBSAS9S8S7S6S5S4S3S2S1S0R_R-R-RzRyRxRwRvRvRuRtRtRsRrRrRqRqRpRpRoRoRnRnRmRmRmRlRlRlRlRkRkRkRkRkRkRkRkRkPvPHOvOmOoOzPEPYPuQDQYQqR5RJRWRhRqRyS3S9SESISLSOSQSSSTSUSVSWSWSWSWSVSVSUSUSTSSSRSQSPSOSNSMSLSKSJSHSGSFSESCSBSAS9S7S6S5S4S3S1S0R_R-RzRyRxRvRuRtRsRrRqRpRoRoRnRmRlRkRjRiRiRhRgRfRfReReRdRcRcRbRbRaRaRZRZRZRYRYRYRXRXRXRXRWRWRWRWRWRWRWRWPtPMP3OyP0PBPRPjQ1QKQcQsR5RIRTRdRmRtRzS2S6SASCSFSHSISJSKSKSLSLSLSKSKSJSISISHSGSFSESDSCSAS9S8S7S6S4S3S2S0R_R-RzRxRwRvRtRsRrRqRpRnRmRlRkRjRiRhRgRfReRdRcRbRaRZRYRXRWRVRVRURTRSRSRRRQRQRPRORORNRNRMRMRLRLRLRKRKRKRJRJRJRIRIRIRIRIRIRIRIRIQbPyPWPGPBPFPPPdPtQ9QQQfQuR5RHRRRZRhRnRsRxR-S1S4S6S7S8S9S9SASAS9S9S9S8S7S6S5S4S3S2S1S0R_R-RyRxRwRuRtRsRqRpRoRmRlRkRiRhRgRfRdRcRbRaRYRXRWRVRURTRSRRRQRPRORNRMRLRKRJRIRHRGRGRFRERDRDRCRBRBRARAR9R9R8R8R7R7R6R6R6R5R5R5R5R4R4R4R4R4R4R4R4R4QfQ5PiPUPQPUPdPpQ1QGQVQjQvR5RFRORVRbRhRlRpRsRvRxRyRzR-R-R_R_R-R-R-RzRyRxRwRvRuRtRsRqRpRoRnRlRkRiRhRgReRdRcRaRZRXRWRVRTRSRRRPRORNRMRLRJRIRHRGRFRERDRBRAR9R8R8R7R6R5R4R3R2R1R1R0Q_Q-Q-QzQzQyQxQxQwQwQvQvQuQuQuQtQtQtQsQsQsQsQsQsQrQrQrQrQrQoQHPxPkPgPjPqP-QAQNQZQlQwR4RDRKRRRWRbReRiRkRmRoRpRpRqRqRqRqRpRpRoRnRmRlRkRjRiRgRfReRcRbRZRYRXRVRURSRRRPRORMRLRKRIRHRFRERDRBRAR9R8R6R5R4R3R2R1Q_Q-QzQyQxQwQvQuQtQsQsQrQqQpQoQnQnQmQlQlQkQjQjQiQiQhQhQgQgQgQfQfQfQeQeQeQeQdQdQdQdQdQdQdQdRcQ-QWQBP_PwPxQ1Q9QIQTQdQnQxR3RARHRMRRRURXRaRcRdReRfRfRgRfRfRfReRdRcRbRaRZRXRWRVRTRSRRRPRORMRLRJRIRGRFRDRCRAR9R7R6R4R3R1R0Q_QzQyQxQvQuQtQsQqQpQoQnQmQlQkQjQiQhQgQfQeQdQcQbQaQaQZQYQXQXQWQVQVQUQUQTQTQSQSQRQRQQQQQQQQQPQPQPQPQOQOQOQOQOQOQORpRDQmQSQGQAQ9QDQJQQQYQhQpQxR2R8RDRHRLRORQRSRTRURVRVRVRVRVRURTRSRRRQRPRORMRLRJRIRGRFRDRCRAR9R7R5R4R2R1Q_Q-QyQxQvQuQsQrQpQoQmQlQkQiQhQgQeQdQcQbQZQYQXQWQVQUQTQSQRQQQPQOQNQMQMQLQKQJQJQIQHQHQGQFQFQEQEQDQDQCQCQCQBQBQBQAQAQAQAQAQ9Q9Q9Q9Q9Q9SlS2RUR2QjQWQPQNQOQSQXQdQkQqQwR0R5R9RCRFRHRJRKRLRLRMRLRLRLRKRJRIRHRFRERDRBRAR8R7R5R3R2R0Q-QzQxQvQuQsQqQpQnQlQkQiQhQfQeQcQbQZQYQWQVQUQSQRQQQOQNQMQLQJQIQHQGQFQEQDQCQBQAQ9Q8Q7Q7Q6Q5Q4Q3Q3Q2Q1Q1Q0Q0P_P_P-P-PzPzPyPyPyPxPxPxPxPwPwPwPwPwPwPwPwS-SJRmRJQ_QmQeQZQZQaQdQiQmQrQwQ-R1R4R7R9RARBRCRCRCRCRBRBRAR9R8R6R5R3R2R0Q_QzQxQwQuQsQqQpQnQlQjQhQgQeQcQaQZQXQVQUQSQRQPQNQMQKQJQIQGQFQDQCQBQ9Q8Q7Q6Q4Q3Q2Q1Q0P_P-PzPyPxPwPvPuPtPsPsPrPqPpPpPoPnPnPmPmPlPlPkPkPjPjPjPiPiPiPhPhPhPhPhPhPhPhPhPhU0TFSbS2RbRGR0QsQlQiQiQjQmQoQsQvQxQ-R0R1R2R3R4R4R3R3R2R1R0Q_Q-QyQxQvQtQsQqQoQmQkQiQgQfQdQbQZQXQVQTQRQQQOQMQKQJQHQFQDQCQAQ9Q7Q5Q4Q2Q1P_P-PzPxPwPvPtPsPrPqPpPnPmPlPkPjPiPhPgPfPePePdPcPbPaPaPZPYPYPXPWPWPVPVPUPUPUPTPTPSPSPSPSPRPRPRPRPRPRPRPRPRUHTXStSKRtRWRFR3QxQsQpQoQpQqQrQtQvQwQxQyQyQyQyQxQwQvQuQtQsQqQoQnQlQjQhQfQdQbQZQXQVQTQRQPQNQLQJQHQFQDQBQ9Q7Q5Q4Q2Q0P-PzPxPvPuPsPrPpPoPmPlPjPiPgPfPePcPbPaPZPYPWPVPUPTPSPRPQPPPOPOPNPMPLPKPKPJPIPIPHPGPGPFPFPEPEPDPDPDPCPCPCPCPBPBPBPBPBPBPBPBPBVMUZTpT9SbS8RmRTRFR5Q-QwQtQsQrQrQrQsQsQsQsQrQqQqQoQnQmQkQjQhQfQdQbQZQXQUQSQQQOQMQJQHQFQDQBQ9Q6Q4Q2Q0P-PyPwPuPsPrPpPnPlPjPiPgPePcPbPZPYPWPVPTPSPQPPPOPMPLPKPJPHPGPFPEPDPCPBPAP9P8P7P6P6P5P4P3P3P2P1P1P0O_O_O-O-OzOzOzOyOyOyOxOxOxOxOxOwOwOwOwOwOwVeUrU5TRStSOR_RgRRRFR6Q_QxQuQsQqQpQoQnQmQlQkQjQhQgQeQcQaQYQWQTQRQPQMQKQIQFQDQAQ8Q6Q3Q1P_PyPwPuPsPpPnPlPjPhPfPdPbPZPXPVPUPSPQPOPNPLPJPIPGPFPDPCPAP9P7P6P5P3P2P1P0O_OzOyOxOwOvOuOtOtOsOrOqOpOoOoOnOmOmOlOlOkOjOjOjOiOiOhOhOhOgOgOgOgOgOgOfOfOfOfOfWlVwV7UNTjT7SdSDRtRbRORDR5Q-QwQsQpQnQlQjQhQfQdQbQZQXQUQSQPQNQKQIQFQDQAQ7Q5Q2P_PzPwPuPrPpPmPkPhPfPdPaPYPWPUPRPPPNPLPJPHPFPDPCPAP8P6P4P3P1P0O-OyOxOvOuOtOrOqOpOnOmOlOkOiOhOgOfOeOdOcObOaOaOZOYOXOWOWOVOUOUOTOTOSOSOROROQOQOQOPOPOPOPOOOOOOOOOOOOOOOOX1WCVOUfTzTNSsSQS3RlRWRJR9R1QxQsQoQkQhQeQbQYQWQTQQQNQKQIQFQCQ9Q6Q3Q0PzPwPtPqPoPlPiPfPdPaPXPVPSPQPNPLPIPGPEPCP9P7P5P3P1O_OzOxOvOtOrOqOoOmOlOjOhOgOeOdObOaOZOXOWOVOTOSOROQOPOOONOMOLOKOJOIOHOGOFOFOEODODOCOBOBOAOAO9O9O9O8O8O8O7O7O7O7O7O6O6O6O6O6O6XIWTVgUvUETcT4SdSERvRdRPRDR4QyQrQmQhQdQZQVQRQOQKQHQEQAQ7Q4Q0PzPwPtPpPmPjPgPdPaPXPUPRPOPLPIPFPDPAP7P5P2P0O-OxOvOtOqOoOmOkOiOgOeOcOaOYOXOVOTOROQOOONOLOKOIOHOFOEODOBOAO9O8O7O6O5O3O2O2O1O0N_N-NzNyNyNxNwNwNvNvNuNuNtNtNsNsNsNrNrNrNqNqNqNqNqNqNqNqNqYNXZWkVwV9UTTrTHSoSOS1RkRURHR6QzQrQkQeQYQTQPQKQGQCQ8Q4Q0PyPvPrPnPjPgPcPZPVPSPPPLPIPFPCP9P6P3P0OzOwOtOrOoOlOjOgOeOcOZOXOVOTOQOOOMOKOIOGOFODOBO9O8O6O4O3O1O0N-NzNyNwNvNuNsNrNqNpNoNnNmNlNkNjNiNhNgNgNfNeNdNdNcNcNbNbNaNaNZNZNZNYNYNYNXNXNXNXNXNXNXNXNXYeXpW-WAVPUhU2TUSzSXS9RrRZRKR7QzQpQhQaQTQNQIQDQ8Q3P-PwPsPnPjPfPbPXPTPPPLPHPEPAP7P3P0OyOvOsOpOmOjOgOdOaOXOUOSOPONOKOIOFODOBO8O6O4O2O0N-NyNwNuNtNrNpNoNmNkNjNhNgNeNdNcNaNZNYNXNWNUNTNSNRNQNPNPNONNNMNLNLNKNJNJNINHNHNGNGNGNFNFNFNENENENENDNDNDNDNDNDNDZfYuY3XDWPVdUvUFTfT8SgSHRwRdRNR9QyQoQeQWQOQHQBQ5P_PwPrPmPhPcPXPTPOPKPFPBP7P3O_OxOtOqOmOiOfOcOYOVOSOPOMOJOGODOAO7O5O2N_NzNxNuNsNqNnNlNjNhNfNdNbNZNYNWNUNSNRNPNONMNLNJNINGNFNENDNCNAN9N8N7N6N5N4N3N3N2N1N0N0M_M-M-MzMzMyMyMxMxMwMwMwMwMvMvMvMvMvMvMvMvMvZvZ7YIXSWdVrV6URTqTHSoSNS0RhRPR9QyQlQbQRQJQBQ4PzPtPmPhPbPWPQPLPGPBP6P2OzOvOqOmOiOeOaOWOSOOOLOHOEOAO7O4O1N-NxNuNrNoNlNjNgNdNbNZNWNUNSNPNNNLNJNHNFNDNCNAN8N6N5N3N2N0M_MzMyMwMvMuMtMrMqMpMoMnMmMlMkMjMjMiMhMgMgMfMeMaMaMaMaMaMaa7ZLYVXfWqW1VIUcT-TQSwSTS4RkRRR9QwQjQXQNQDQ4PyPrPjPdPWPQPKPEP9P3O-OvOqOlOgObOXOSOOOKOFOBO7O4O0NyNuNrNoNkNhNeNbNYNVNSNPNMNKNHNFNCNAN7N5N3N1M-MyMwMuMtMrMpMnMlMkMiMhMfMeMcMbb2aLZYYjXsX1WDVTUmU7TYT1SZS8RnRSR9QvQgQTQHQ7PzPqPiPaPTPLPFP8P2OyOsOmOhObOWOROMOHOCO7O3N-NwNsNoNkNgNcNYNVNRNONKNHNENBN8N5N2M_MyMwMtMrMoMmMjMhMfMdMbMZMXMVbFaYZlYvY2XCWOVdUwUGTgT7SeSCRpRSR9QtQdQPQCQ0PsPiPZPQPIPAP3OyOrOlOeOYOSOMOGOBO6O0NxNsNnNjNeNaNVNRNNNJNFNBN7N4N0MyMvMsMpMmMiMgMdMaMXMUMSMPMNc1bRajZwZ4YDXNWZVnV3UOTnTDSiSFRqRTR7QqQZQKQ6PvPkPZPPPGP7O_OtOlOeOXOQOJODO7O1NxNrNlNgNbNVNQNLNHNCN7N3M_MwMsMoMkMhMdMZMWMTMPMMMJMG' };
+
+/* makale.js  (paper specific)  Texts, choices, printed values and the steps that lead from a choice to an answer.
+   L(en, tr) holds both languages. The page itself (buttons, tables, printing) is in iskelet.js and does not change from paper to paper. */
+const L = (en, tr) => ({ en, tr });
+const Makale = (() => {
+  'use strict';
+  const H = Hesap, RAD = Math.PI / 180, Z0 = 376.730313;
+  const fix = (x, d) => { const s = x.toFixed(d); return Number(s) === 0 ? s.replace('-', '') : s.replace('-', '\u2212'); };
+  const cplx = (z, d = 4) => `${fix(z[0], d)} ${z[1] < 0 ? '\u2212' : '+'} ${fix(Math.abs(z[1]), d)}j`;
+  const small = x => x < 0.0001 ? '0.0000' : x < 0.1 ? x.toFixed(4) : x.toFixed(2);
+  const hands = { 1: L('left-handed', 'sol elli'), '-1': L('right-handed', 'sağ elli') };
+  const wedgeOf = s => ({ PhiDeg: s.Phi, betaDeg: s.beta, phi0: s.phi0, thetaPlus: s.thetaPlus });
+  const key = w => JSON.stringify([w.PhiDeg, w.betaDeg, w.phi0, w.thetaPlus]);
+
+  const texts = {
+    title: L('Polarization Control of the Field Diffracted by an Impedance Wedge Through Its Shadowed Face', 'Empedans Kamasında Kırınan Alanın Kutuplanmasının Gölgedeki Yüzle Kontrolü'),
+    kicker: L('Try the result of the letter yourself', 'Makalenin sonucunu kendiniz deneyin'),
+    author: 'Suleyman Burak Celik',
+    intro: L('A wave strikes the edge of a corner, and part of it bends into all directions around the edge. The surface of the shadowed side decides how the electric field of this bent ray turns. Choose a direction. The page calculates the surface that makes the ray circularly polarized there.',
+      'Bir dalga köşenin kenarına çarpar ve bir kısmı kenarın çevresinde her yöne bükülür. Bu bükülen ışında elektrik alanın nasıl döndüğünü gölgede kalan yüzün yüzeyi belirler. Bir yön seçin. Sayfa, ışını o yönde dairesel kutuplanmış yapan yüzeyi hesaplar.'),
+    footer: L('Companion page of the letter by Suleyman Burak Celik. Your browser does the whole calculation. The page downloads no data and sends nothing from your computer.', 'Suleyman Burak Celik’in makalesinin eşlik sayfası. Bütün hesabı tarayıcınız yapar. Sayfa veri indirmez ve bilgisayarınızdan hiçbir şey göndermez.'),
+    checkIntro: L('Press the button. Your browser solves the equation of the letter again for every row of Tables I and II and compares the result with the printed value.', 'Düğmeye basın. Tarayıcınız makaledeki denklemi Tablo I ve II’nin her satırı için yeniden çözer ve sonucu basılı değerle karşılaştırır.'),
+    file: 'wedge-polarization',
+  };
+
+  const start = { Phi: 135, beta: 75, phi0: 1.8, thetaPlus: [1.2, -0.4], deg: 40, hand: 1, psi: 90, auto: false };
+  const FIRST = H.gammaOf([0.1538, -0.1912]);            // starting point of the first picture only, it is recalculated at once
+
+  // ---------------------------------------------------------------- the three choices
+  const steps = [
+    { title: L('Choose the corner', 'Köşeyi seçin'), controls: [
+      { type: 'buttons', key: 'Phi', label: L('Angle of the corner', 'Köşenin açısı'), options: [[135, '90°'], [120, '120°'], [150, '60°'], [165, '30°']].map(([v, l]) => ({ v, label: l, sub: `Φ = ${v}°` })) },
+      { type: 'buttons', key: 'beta', label: L('Angle between the incoming wave and the edge, β', 'Gelen dalga ile kenar arasındaki açı, β'), options: [75, 54, 60, 82].map(v => ({ v, label: v + '°' })), help: L('At 90° the wave would arrive perpendicular to the edge.', '90° olsaydı dalga kenara dik gelirdi.') },
+      { type: 'form', summary: L('Enter your own values', 'Kendi değerlerinizi girin'), button: L('Use these values', 'Bu değerleri kullan'),
+        fields: [
+          { id: 'corner', label: L('Angle of the corner (degrees)', 'Köşenin açısı (derece)'), get: s => 360 - 2 * s.Phi, min: 0, max: 150 },
+          { id: 'beta', label: L('Angle β to the edge (degrees)', 'Kenarla yapılan β açısı (derece)'), get: s => s.beta, min: 30, max: 90 },
+          { id: 'phi0', label: L('Direction φ₀ from which the wave comes (degrees)', 'Dalganın geldiği φ₀ yönü (derece)'), get: s => +(s.phi0 / RAD).toFixed(2), min: 5, max: 175 },
+          { id: 'zr', label: L('Lit face, real part of Z₊/Z₀', 'Aydınlık yüz, Z₊/Z₀ gerçek kısmı'), get: s => +litFace(s)[0].toFixed(4), min: 0.05, max: 20 },
+          { id: 'zi', label: L('Lit face, imaginary part of Z₊/Z₀', 'Aydınlık yüz, Z₊/Z₀ sanal kısmı'), get: s => +litFace(s)[1].toFixed(4), min: -20, max: 20 }],
+        apply(v) {
+          const Phi = 180 - v.corner / 2;
+          if (Phi + v.phi0 <= 182) return { error: L(`With this corner the lower face is not in shadow. φ₀ must be larger than ${(182 - Phi).toFixed(1)}°.`, `Bu köşede alt yüz gölgede kalmıyor. φ₀ en az ${(182 - Phi).toFixed(1)}° olmalı.`) };
+          if (v.phi0 >= Phi - 3) return { error: L(`The wave would come from inside the corner. φ₀ must be smaller than ${(Phi - 3).toFixed(1)}°.`, `Dalga köşenin içinden gelmiş olur. φ₀ en çok ${(Phi - 3).toFixed(1)}° olmalı.`) };
+          return { patch: { Phi, beta: v.beta, phi0: v.phi0 * RAD, thetaPlus: H.casin(H.inv([v.zr, v.zi])) } };
+        } },
+    ] },
+    { title: L('Choose the direction', 'Yönü seçin'), controls: [
+      { type: 'drawing', help: L('Drag the round handle on the ring, or press − and + below. A passive face exists in the light blue part of the ring.', 'Halkadaki yuvarlak tutamağı sürükleyin ya da aşağıdaki − ve + düğmelerine basın. Halkanın açık mavi bölümünde pasif bir yüz vardır.'),
+        note: L('Thin line Z₊: lit face. Thick line Z₋: shadowed face. RB: reflection boundary. SB: shadow boundary.', 'İnce çizgi Z₊: aydınlık yüz. Kalın çizgi Z₋: gölgedeki yüz. RB: yansıma sınırı. SB: gölge sınırı.') },
+      { type: 'stepper', key: 'deg', play: true, label: L('Direction of the ray, φₜ', 'Işının yönü, φₜ'), range: s => H.range(wedgeOf(s)), fmt: s => fix(s.deg, 0) + '°' },
+    ] },
+    { title: L('Choose the polarization', 'Kutuplanmayı seçin'), controls: [
+      { type: 'buttons', key: 'hand', label: L('The ray must be', 'Işın şöyle olsun'), options: [{ v: 1, label: L('Circular, left-handed', 'Dairesel, sol elli') }, { v: -1, label: L('Circular, right-handed', 'Dairesel, sağ elli') }] },
+      { type: 'stepper', key: 'psi', play: true, label: L('Polarization angle of the incoming wave, ψ', 'Gelen dalganın kutuplanma açısı, ψ'), range: () => [0, 179], patch: { auto: false }, fmt: s => s.psi + '°',
+        extra: { key: 'auto', label: L('Find the best ψ', 'En iyi ψ’yi bul') }, help: L('At 90° the electric field is perpendicular to the edge.', '90°’de elektrik alan kenara diktir.') },
+    ] },
+  ];
+  const litFace = s => { const st = [Math.sin(s.thetaPlus[0]) * Math.cosh(s.thetaPlus[1]), Math.cos(s.thetaPlus[0]) * Math.sinh(s.thetaPlus[1])]; return H.inv(st); };
+
+  // ---------------------------------------------------------------- preparation (240 solutions per corner) and the answer
+  const ready = new Map(), metal = new Map();
+  const prepared = s => ready.get(key(wedgeOf(s)));
+  async function prepare(s, progress) { const w = wedgeOf(s), k = key(w); if (!ready.has(k)) ready.set(k, await H.prepare(w, progress)); return ready.get(k); }
+  const metalFace = w => { const k = key(w); if (!metal.has(k)) metal.set(k, new H.Wedge(w, null)); return metal.get(k); };
+
+  /** Interval around deg in which the axial ratio stays below 3 dB. */
+  function width(ar, deg, lo, hi) {
+    const go = sign => { let a = deg; for (;;) { const b = a + 0.25 * sign; if (b < lo || b > hi) return [sign < 0 ? lo : hi, true]; if (ar(b) > 3) { let x = a, y = b; for (let i = 0; i < 12; i++) { const m = (x + y) / 2; if (ar(m) > 3) y = m; else x = m; } return [x, false]; } a = b; } };
+    return [go(-1), go(1)];
+  }
+  /** Where a passive face exists on the ring around the edge (for the present psi, or for any psi). */
+  function ring(s, p) {
+    const [a, b] = H.range(p.w), out = [];
+    for (let d = a; d <= b; d++) { const v = H.atAzimuth(p, d); let ok = false; if (s.auto) { for (let q = 0; q < 180 && !ok; q += 2) ok = H.has(v, q, s.hand); } else ok = H.has(v, s.psi, s.hand); out.push([d, ok]); }
+    return out;
+  }
+  const ringCache = new Map();
+  function answer(state) {
+    let s = { ...state }; const w = wedgeOf(s), p = prepared(s), pec = metalFace(w), v = { patch: {}, actions: [] };
+    if (p) { const k = key(w) + [s.hand, s.auto ? 'any' : s.psi]; if (!ringCache.has(k)) ringCache.set(k, ring(s, p)); v.ring = ringCache.get(k); }
+    const [lo, hi] = [H.reflectionDeg(w) + 1, w.PhiDeg - 0.25];
+    let f;
+    if (s.auto && p) { const b = H.bestPsi(p, s.deg, s.hand); if (b) { s.psi = b.psi; v.patch.psi = b.psi; } }
+    f = p ? H.findFace(p, s.deg, s.psi, s.hand) : H.refine(w, s.deg, s.psi, s.hand, FIRST);
+    const ar = k => d => H.axialRatio(H.field(k.D(d), s.psi)), D0 = H.field(pec.D(s.deg), s.psi), curve = k => { const o = []; for (let d = Math.ceil(2 * lo) / 2; d <= hi; d += 0.5) o.push([d, ar(k)(d)]); return o; };
+    Object.assign(v, { state: s, status: f.status, metal: { D: D0, ar: H.axialRatio(D0), curve: curve(pec) }, lo, hi });
+    const dir = fix(s.deg, 0) + '°', hand = hands[s.hand];
+    if (f.zeta) {
+      const z4 = f.zeta.map(x => +x.toFixed(4)), k = new H.Wedge(w, z4), D = H.field(k.D(s.deg), s.psi), [a, b] = width(ar(k), s.deg, lo, hi), dB = H.dB(D, D0), pct = 100 * 10 ** (dB / 10);
+      Object.assign(v, { zeta: f.zeta, face: { D, ar: H.axialRatio(D), curve: curve(k) }, dB, width: [a, b], residual: f.residual, unknowns: k.core.unknowns });
+      v.sentence = L(`This face makes the diffracted wave ${hand.en} circular in the direction ${dir}.`, `Bu yüz, kırınan dalgayı ${dir} yönünde ${hand.tr} dairesel yapar.`);
+      v.short = L(`${dir}, ${hand.en}: Z₋ = (${cplx(z4)}) Z₀`, `${dir}, ${hand.tr}: Z₋ = (${cplx(z4)}) Z₀`);
+      if (f.status === 'edge') v.note = L('The required face is almost lossless and lies close to the limit of this page (|Γ| = 0.99). A small error of the surface matters more here.', 'Gereken yüz neredeyse kayıpsızdır ve bu sayfanın sınırına (|Γ| = 0.99) yakındır. Burada yüzeydeki küçük bir hata daha çok önem taşır.');
+      v.cards = [
+        { label: L('Impedance of the shadowed face', 'Gölgedeki yüzün empedansı'), value: `Z₋ = (${cplx(z4)}) Z₀`, wide: true, sub: L(`about ${cplx([z4[0] * Z0, z4[1] * Z0], 1)} ohm`, `yaklaşık ${cplx([z4[0] * Z0, z4[1] * Z0], 1)} ohm`), help: L('This is the surface to be made. Its real part is positive, so it only absorbs and needs no power source.', 'Yapılması gereken yüzey budur. Gerçek kısmı pozitiftir, yani yalnız soğurur ve güç kaynağı istemez.') },
+        { label: L('Axial ratio', 'Eksen oranı'), value: small(v.face.ar) + ' dB', sub: L(`${v.metal.ar.toFixed(2)} dB with a metal face`, `metal yüzde ${v.metal.ar.toFixed(2)} dB`), help: L('0 dB is a perfect circle. Values below 3 dB are usually accepted as circular.', '0 dB tam dairedir. 3 dB altı genellikle dairesel sayılır.') },
+        { label: L('Change of power', 'Güç değişimi'), value: fix(dB, 2) + ' dB', sub: L(`${pct.toFixed(0)}% of the power with a metal face`, `metal yüzdeki gücün %${pct.toFixed(0)}’i`), help: L('The price of the circular polarization in this direction.', 'Bu yönde dairesel kutuplanmanın bedeli.') },
+        { label: L('Useful directions', 'Yararlı yönler'), value: L(`${fix(a[0], 1)}° to ${fix(b[0], 1)}°`, `${fix(a[0], 1)}° ile ${fix(b[0], 1)}° arası`), help: null },
+      ];
+      v.cards[3].help = b[1] ? L('The axial ratio stays below 3 dB in this interval, up to the lit face.', 'Bu aralıkta, aydınlık yüze kadar, eksen oranı 3 dB altında kalır.') : L('The axial ratio stays below 3 dB in this interval.', 'Bu aralıkta eksen oranı 3 dB altında kalır.');
+      /** Second solution on a finer grid. Without agreement the page withdraws the numbers. */
+      v.confirm = () => {
+        try {
+          const q = new H.Wedge(w, z4, H.FINEST), E = H.field(q.D(s.deg), s.psi), d = Math.max(H.abs(H.sub(E[0], D[0])), H.abs(H.sub(E[1], D[1]))) / Math.sqrt(H.power(D)), ok = d < 1e-5;
+          return { ok, text: ok ? L(`Confirmed. A second solution of the equation with ${q.core.unknowns} unknowns differs by ${d.toExponential(0)}.`, `Doğrulandı. Denklemin ${q.core.unknowns} bilinmeyenli ikinci çözümü yalnız ${d.toExponential(0)} farklı.`) : null };
+        } catch (e) { return { ok: false }; }
+      };
+    } else if (f.status === 'none') {
+      const any = p && !s.auto && H.bestPsi(p, s.deg, s.hand), list = v.ring.filter(r => r[1]).map(r => r[0]), near = list.length && list.reduce((a, b) => Math.abs(b - s.deg) < Math.abs(a - s.deg) ? b : a);
+      v.sentence = s.auto ? L(`No passive face makes the ray ${hand.en} circular in the direction ${dir}, for any ψ.`, `Hiçbir ψ için pasif bir yüz ışını ${dir} yönünde ${hand.tr} dairesel yapmıyor.`) : L(`With ψ = ${s.psi}° no passive face makes the ray ${hand.en} circular in the direction ${dir}.`, `ψ = ${s.psi}° iken pasif bir yüz ışını ${dir} yönünde ${hand.tr} dairesel yapamaz.`);
+      v.note = L('A passive face needs no power source. The page searched all of them with |Γ| ≤ 0.99.', 'Pasif yüz güç kaynağı istemeyen yüzdür. Sayfa |Γ| ≤ 0.99 olan bütün pasif yüzleri taradı.');
+      if (any) v.actions.push({ label: L(`Change ψ to ${any.psi}°. Then a face exists.`, `ψ’yi ${any.psi}° yap. O zaman çözüm var.`), patch: { auto: true } });
+      if (list.length) v.actions.push({ label: L(`Go to the nearest direction with a solution, ${fix(near, 0)}°`, `Çözümü olan en yakın yöne git, ${fix(near, 0)}°`), patch: { deg: near } });
+    } else {
+      v.sentence = L('The page gives no number for this choice.', 'Sayfa bu seçim için sayı vermiyor.');
+      v.note = L('The solution lies on the limit of the calculation, and a number here could be wrong. Please move one degree.', 'Çözüm hesabın sınırında kalıyor, burada verilecek sayı yanlış olabilir. Lütfen bir derece kaydırın.');
+    }
+    return v;
+  }
+  const failure = () => ({ status: 'unsure', actions: [{ label: L('Return to the example of the letter', 'Makaledeki örneğe dön'), patch: start }], sentence: L('The page gives no number for these values.', 'Sayfa bu değerler için sayı vermiyor.'), note: L('The calculation does not reach the required accuracy for these values.', 'Hesap bu değerler için gereken doğruluğa ulaşmıyor.') });
+
+  // ---------------------------------------------------------------- printed values of the letter
+  const T1 = [   // Phi, beta, psi, phi_t, hand, Z_-/Z0, axial ratio: metal, spectral, finite element, power
+    [135, 75, 90, 20, 1, ['1.2654', '0.1257'], '7.91', '0.0002', '0.0002', '-4.09'], [135, 75, 90, 40, 1, ['0.1538', '-0.1912'], '5.39', '0.0004', '0.0004', '-1.06'],
+    [135, 60, 90, 30, 1, ['0.5527', '-1.1198'], '11.42', '0.0001', '0.0001', '-3.39'], [135, 82, 90, 20, 1, ['0.8321', '0.8913'], '9.10', '0.0004', '0.0004', '-7.46'],
+    [135, 54, 90, 60, 1, ['0.0770', '-0.8053'], '14.04', '0.0005', '0.0005', '-4.09'], [135, 75, 60, 110, 1, ['0.3471', '-0.6825'], '14.97', '0.0004', '0.0004', '-5.71'],
+    [135, 75, 135, 80, -1, ['0.3135', '-0.3938'], '14.40', '0.0005', '0.0005', '-4.25'], [120, 75, 90, 40, 1, ['0.4105', '-0.0914'], '10.77', '0.0010', '0.0010', '-4.55'],
+    [120, 75, 90, 40, -1, ['0.3120', '0.7241'], '10.77', '0.0012', '0.0012', '-6.54']];
+  // Stored results of the independent finite element solution (about 10^6 unknowns each): Re De, Im De, Re Dh, Im Dh
+  const FEM = [[-0.0319580755714, 0.0296241023593, 0.0296229808061, 0.0319582656507], [-0.031019263683, 0.017528965774, 0.0175274692786, 0.031018680627], [-0.056606069451, 0.022808218449, 0.0228082824603, 0.0566056511859],
+    [-0.0140031904483, 0.0178849253096, 0.017885675717, 0.0140038748629], [-0.0419371802063, -0.00459217900384, -0.00459393308963, 0.0419357493974], [-0.0186952688568, -0.00412161945941, -0.00412239034426, 0.0186948453088],
+    [0.0277155813759, -0.00370317683455, 0.00370149301725, 0.0277159715846], [-0.0126439831505, 0.00770830964036, 0.00770691003949, 0.0126450974535], [0.000154997094321, 0.0117670634384, -0.011768702659, 0.000154637359831]];
+  const T2 = [   // Phi, phi0, theta_+, ranges
+    [135, 1.8, -0.4, '7 to 54', 'none', '6 to 132', '6 to 132'], [120, 1.8, -0.4, '-15 to 117', '-8 to 117', '-16 to 117', '-15 to 117'], [150, 1.8, -0.4, '28 to 43', 'none', '27 to 94', '27 to 97'], [165, 1.8, -0.4, 'none', 'none', '60 to 82', '62 to 82'],
+    [135, 1.2, -0.4, 'none', 'none', '34 to 132', '33 to 132'], [135, 2.2, -0.4, '3 to 71', 'none', '1 to 132', '2 to 132'], [135, 1.8, -0.1, '12 to 86', '17 to 71', '8 to 132', '7 to 132'], [135, 1.8, -0.8, 'none', 'none', '-3 to 132, not 9 to 21', '-2 to 132']];
+  const span = v => { if (!v.length) return 'none'; const g = []; for (let x = v[0]; x <= v[v.length - 1]; x++) if (!v.includes(x)) g.push(x); return `${v[0]} to ${v[v.length - 1]}` + (g.length ? `, not ${g[0]} to ${g[g.length - 1]}` : ''); };
+  const stateOf = r => ({ ...start, Phi: r[0], beta: r[1], psi: r[2], deg: r[3], hand: r[4] });
+  /** Values: {name, printed, value} for numbers, {name, printed, text} for words, {name, limit, value} for "below". */
+  const checks = [
+    { title: L('Table I. Nine calculated impedances', 'Tablo I. Hesaplanan dokuz empedans'), note: L('The finite element results are stored in the page, because one of them needs about a million unknowns. Everything else is calculated now.', 'Sonlu eleman sonuçları sayfada saklıdır, çünkü her biri yaklaşık bir milyon bilinmeyen ister. Geri kalan her şey şimdi hesaplanır.'),
+      rows: T1.map((r, i) => ({ name: L(`Corner ${360 - 2 * r[0]}°, β = ${r[1]}°, ψ = ${r[2]}°, φₜ = ${r[3]}°, ${hands[r[4]].en}`, `Köşe ${360 - 2 * r[0]}°, β = ${r[1]}°, ψ = ${r[2]}°, φₜ = ${r[3]}°, ${hands[r[4]].tr}`), show: { ...stateOf(r) },
+        async run(printed, breathe) {
+          const s = stateOf(r), w = wedgeOf(s), p = await prepare(s, breathe), f = H.findFace(p, s.deg, s.psi, s.hand), z = printed.slice(0, 2).map(Number);
+          const D = H.field(new H.Wedge(w, z, H.FINEST).D(s.deg), s.psi), D0 = H.field(new H.Wedge(w, null, H.FINEST).D(s.deg), s.psi), F = [[FEM[i][0], FEM[i][1]], [FEM[i][2], FEM[i][3]]];
+          return [f.zeta ? f.zeta[0] : NaN, f.zeta ? f.zeta[1] : NaN, H.axialRatio(D0), H.axialRatio(D), H.axialRatio(F), H.dB(D, D0), Math.max(H.abs(H.sub(D[0], F[0])), H.abs(H.sub(D[1], F[1])))];
+        },
+        values: [[L('Z₋/Z₀, real part', 'Z₋/Z₀, gerçek'), r[5][0]], [L('Z₋/Z₀, imaginary part', 'Z₋/Z₀, sanal'), r[5][1]], [L('Axial ratio, metal face (dB)', 'Eksen oranı, metal yüz (dB)'), r[6]], [L('Axial ratio, this face (dB)', 'Eksen oranı, bu yüz (dB)'), r[7]], [L('Axial ratio, finite elements (dB)', 'Eksen oranı, sonlu eleman (dB)'), r[8]], [L('Power (dB)', 'Güç (dB)'), r[9]], [L('Difference of the two methods', 'İki yöntemin farkı'), '< 1.2e-7']] })) },
+    { title: L('Table II. Directions in which a passive face exists (degrees)', 'Tablo II. Pasif yüzün bulunduğu yönler (derece)'), note: L('For each row the page solves the equation for 240 faces and then examines every direction and all 180 values of ψ.', 'Sayfa her satır için denklemi 240 yüzde çözer, sonra her yönü ve ψ’nin 180 değerini tek tek inceler.'),
+      rows: T2.map(r => ({ name: L(`Corner ${360 - 2 * r[0]}°, φ₀ = ${r[1]} rad, θ₊ = 1.2 − ${-r[2]}j rad`, `Köşe ${360 - 2 * r[0]}°, φ₀ = ${r[1]} rad, θ₊ = 1.2 − ${-r[2]}j rad`), show: { ...start, Phi: r[0], phi0: r[1], thetaPlus: [1.2, r[2]], auto: true, deg: { 150: 60, 165: 70 }[r[0]] || 60 },
+        async run(printed, breathe) { const p = await prepare({ ...start, Phi: r[0], phi0: r[1], thetaPlus: [1.2, r[2]] }, breathe), g = await H.ranges(p, breathe); return [g.left90, g.right90, g.leftAny, g.rightAny].map(span); },
+        values: [L('ψ = 90°, left', 'ψ = 90°, sol'), L('ψ = 90°, right', 'ψ = 90°, sağ'), L('Selected ψ, left', 'Seçilen ψ, sol'), L('Selected ψ, right', 'Seçilen ψ, sağ')].map((n, i) => [n, r[3 + i]]) })) },
+    { title: L('Numbers in the text (corner 90°, β = 75°)', 'Metindeki sayılar (köşe 90°, β = 75°)'), rows: [
+      { name: L('Axial ratio below 3 dB for the face of 20° and of 40° (Section IV-A)', 'Eksen oranının 3 dB altında kaldığı aralık, 20° ve 40° için (Bölüm IV-A)'),
+        async run() { const o = []; for (const [z, d] of [[[1.2654, 0.1257], 20], [[0.1538, -0.1912], 40]]) { const k = new H.Wedge(wedgeOf(start), z); const [a, b] = width(x => H.axialRatio(H.field(k.D(x), 90)), d, -10, 134); o.push(a[0], b[0]); } return [...o, o[3] - o[2]]; },
+        values: [[L('20°, from', '20°, başlangıç'), '16.2'], [L('20°, to', '20°, bitiş'), '24.0'], [L('40°, from', '40°, başlangıç'), '30.0'], [L('40°, to', '40°, bitiş'), '54.7'], [L('40°, width', '40°, genişlik'), '24.7']] },
+      { name: L('Impedance displaced by 5% in eight directions (Section IV-C)', 'Empedans sekiz yönde %5 kaydırılınca (Bölüm IV-C)'),
+        async run() { let m = 0; const z = [0.1538, -0.1912], r = 0.05 * Math.hypot(...z); for (let i = 0; i < 8; i++) m = Math.max(m, H.axialRatio(H.field(new H.Wedge(wedgeOf(start), [z[0] + r * Math.cos(i * Math.PI / 4), z[1] + r * Math.sin(i * Math.PI / 4)]).D(40), 90))); return [m]; },
+        values: [[L('Largest axial ratio at 40° (dB)', '40°’de en büyük eksen oranı (dB)'), '< 0.20']] },
+      { name: L('Largest loss of power between 6° and 132° with the best ψ (Section IV-B)', 'En iyi ψ ile 6° ile 132° arasında en büyük güç kaybı (Bölüm IV-B)'),
+        async run(_, breathe) { const p = await prepare(start, breathe), o = []; for (const hand of [1, -1]) { let m = 0; for (let d = 6; d <= 132; d++) { m = Math.max(m, -H.bestPsi(p, d, hand).dB); if (d % 6 === 0) await breathe(); } o.push(m); } return o; },
+        values: [[L('Left-handed (dB)', 'Sol elli (dB)'), '2.3'], [L('Right-handed (dB)', 'Sağ elli (dB)'), '7.8']] }] },
+  ];
+  /** One known answer, tested when the page opens. false: this browser does not calculate correctly. */
+  const selfTest = () => { const D = H.field(new H.Wedge(wedgeOf(start), [0.1538, -0.1912]).D(40), 90); return Math.max(...D.flat().map((x, i) => Math.abs(x - FEM[1][i]))) < 1e-6; };
+
+  function csv(v) {
+    const s = v.state, r6 = x => Number(x.toFixed(6)), z = v.zeta && v.zeta.map(r6), rows = [['quantity', 'value', 'unit'], ['corner angle', 360 - 2 * s.Phi, 'deg'], ['Phi', s.Phi, 'deg'], ['beta', s.beta, 'deg'], ['phi0', r6(s.phi0), 'rad'], ['Re(Z+/Z0)', r6(litFace(s)[0]), ''], ['Im(Z+/Z0)', r6(litFace(s)[1]), ''], ['psi', s.psi, 'deg'], ['direction phi_t', s.deg, 'deg'], ['sense of rotation', hands[s.hand].en, '']];
+    if (z) rows.push(['Re(Z-/Z0)', z[0], ''], ['Im(Z-/Z0)', z[1], ''], ['axial ratio with Z- rounded to four decimals', r6(v.face.ar), 'dB'], ['axial ratio with a metal face', r6(v.metal.ar), 'dB'], ['power relative to a metal face', r6(v.dB), 'dB'], ['axial ratio below 3 dB from', r6(v.width[0][0]).toFixed(1), 'deg'], ['axial ratio below 3 dB to', r6(v.width[1][0]).toFixed(1), 'deg']);
+    else rows.push(['result', 'no passive face', '']);
+    rows.push([], ['direction (deg)', 'axial ratio with a metal face (dB)', ...(z ? ['axial ratio with this face (dB)'] : [])]); v.metal.curve.forEach((c, i) => rows.push([c[0].toFixed(2), c[1].toFixed(4), ...(z ? [v.face.curve[i][1].toFixed(4)] : [])]));
+    return rows;
+  }
+  const describe = s => { const z = litFace(s); return [[L('Corner', 'Köşe'), `${+(360 - 2 * s.Phi).toFixed(2)}° (Φ = ${s.Phi}°)`], [L('Angle to the edge', 'Kenarla açı'), `β = ${s.beta}°`], [L('Incoming wave', 'Gelen dalga'), `φ₀ = ${s.phi0.toFixed(4)} rad = ${(s.phi0 / RAD).toFixed(1)}°, ψ = ${s.psi}°`], [L('Lit face', 'Aydınlık yüz'), `Z₊ = (${cplx(z, 3)}) Z₀`], [L('Direction of the ray', 'Işının yönü'), `φₜ = ${fix(s.deg, 0)}°`], [L('Polarization wanted', 'İstenen kutuplanma'), L(`circular, ${hands[s.hand].en}`, `dairesel, ${hands[s.hand].tr}`)]]; };
+  // ---------------------------------------------------------------- the stored map of the letter, Fig. 3(d)
+  const map = (() => {
+    const V = typeof HaritaVeri === 'undefined' ? require('./harita_veri.js') : HaritaVeri, A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', total = 2 * 180 * V.n, dB = new Float64Array(total).fill(NaN);
+    let i = 0, k = 0, on = false; for (const r of V.runs.split(' ')) { for (let q = parseInt(r, 36); q > 0; q--, i++) if (on) { dB[i] = V.lo + (64 * A.indexOf(V.val[2 * k]) + A.indexOf(V.val[2 * k + 1])) / 100; k++; } on = !on; }
+    const at = (deg, psi, hand) => dB[(hand === 1 ? 0 : 180 * V.n) + psi * V.n + deg - V.first], w = wedgeOf(start), n = x => x.toLocaleString('en-US');
+    return {
+      total, solved: k, first: V.first, n: V.n, hands: [1, -1], name: h => ({ 1: L('Left-handed', 'Sol elli'), '-1': L('Right-handed', 'Sağ elli') })[h], best: 0, worst: -20,
+      stored: (deg, psi, hand) => { const v = at(deg, psi, hand); return Number.isNaN(v) ? null : v; },
+      patch: (deg, psi, hand) => ({ ...start, deg, psi, hand, auto: false }), here: s => key(wedgeOf(s)) === key(w) && !s.auto,
+      prepare: q => prepare(start, q), ready: () => !!prepared(start),
+      /** The point is solved again: null without a passive face, undefined where the page gives no number. */
+      solve(deg, psi, hand) { const f = H.findFace(prepared(start), deg, psi, hand); if (f.status === 'unsure') return undefined; if (f.status === 'none') return null; return H.dB(H.field(f.wedge.D(deg), psi), H.field(metalFace(w).D(deg), psi)); },
+      texts: {
+        mapGo: L('See the whole map', 'Büyük haritayı gör'), mapTitle: L('The whole map of the letter', 'Makalenin büyük haritası'),
+        mapIntro: L(`For the corner of 90° and β = 75° we examined ${n(total)} combinations of direction, angle ψ and sense of rotation. ${n(k)} of them have a passive face. The colour shows how much power the ray keeps. These colours are the stored results of Fig. 3(d). Press any point, and the page solves the equation for it now.`,
+          `90° köşe ve β = 75° için yön, ψ açısı ve dönüş yönünün ${n(total)} birleşimini taradık. ${n(k)} tanesinde pasif bir yüz var. Renk, ışının gücünü ne kadar koruduğunu gösterir. Bu renkler Şekil 3(d)’nin saklı sonuçlarıdır. İstediğiniz noktaya basın, sayfa o nokta için denklemi şimdi çözsün.`),
+        mapTest: L('Calculate 500 random points again', 'Rastgele 500 noktayı yeniden hesapla'), mapSee: L('Show this case above', 'Bu durumu yukarıda göster') } };
+  })();
+
+  /** One line beside the play button, so that the values can be followed while they change. */
+  const live = v => { if (!v.metal) return ''; const m = v.metal.ar.toFixed(2), z = v.zeta, a = v.face && (v.face.ar < 0.005 ? '0.00' : v.face.ar.toFixed(2)), p = v.face && v.dB.toFixed(2).replace('-', '\u2212');
+    return z && v.face ? L(`${v.state.deg}°, ψ = ${v.state.psi}°. Z₋/Z₀ = ${z[0].toFixed(3)} ${z[1] < 0 ? '\u2212' : '+'} ${Math.abs(z[1]).toFixed(3)}j. Axial ratio ${m} → ${a} dB. Power ${p} dB.`, `${v.state.deg}°, ψ = ${v.state.psi}°. Z₋/Z₀ = ${z[0].toFixed(3)} ${z[1] < 0 ? '\u2212' : '+'} ${Math.abs(z[1]).toFixed(3)}j. Eksen oranı ${m} → ${a} dB. Güç ${p} dB.`) : L(`${v.state.deg}°, ψ = ${v.state.psi}°. No passive face. Axial ratio with metal ${m} dB.`, `${v.state.deg}°, ψ = ${v.state.psi}°. Pasif yüz yok. Metalde eksen oranı ${m} dB.`); };
+  return { live, map, texts, start, steps, prepare, prepared, answer, failure, checks, selfTest, csv, describe, litFace, fix, count: H.count };
+})();
+
+/* cizim.js  (paper specific)  The drawings: geometry with the draggable direction, the turning electric field, the axial ratio curve.
+   Every function returns an <svg> whose units are screen pixels, so that the text keeps its size on a telephone. */
+const Cizim = (() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg', RAD = Math.PI / 180;
+  const INK = '#16202a', SOFT = '#4a5a68', LINE = '#c9d2da', FACE = '#0b63b6', METAL = '#b45309';
+  const el = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); for (const c of kids) e.append(c); return e; };
+  const svg = (w, h, label) => el('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label });
+  const text = (x, y, s, a = {}) => {                    // the signs in Z\u208A and Z\u208B become readable subscripts
+    const e = el('text', { x, y, fill: INK, 'font-size': 18, ...a }), size = (a['font-size'] || 18) * 0.8; let low = false;
+    for (const q of String(s).split(/([\u208A\u208B])/).filter(Boolean)) { const sub = /[\u208A\u208B]/.test(q); e.append(sub ? el('tspan', { dy: 5, 'font-size': size, 'font-weight': 700 }, q === '\u208A' ? '+' : '\u2212') : el('tspan', low ? { dy: -5 } : {}, q)); low = sub; } return e;
+  };
+  const halo = { stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+  const arrow = (x0, y0, x1, y1, color, w) => { const a = Math.atan2(y1 - y0, x1 - x0), s = 9 + w, p = d => `${x1 - s * Math.cos(a + d)},${y1 - s * Math.sin(a + d)}`; return el('g', {}, el('line', { x1: x0, y1: y0, x2: x1 - 0.7 * s * Math.cos(a), y2: y1 - 0.7 * s * Math.sin(a), stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' }), el('polygon', { points: `${x1},${y1} ${p(0.42)} ${p(-0.42)}`, fill: color })); };
+
+  /** Cross section of the corner. on.move(direction) is called while the circle is dragged. */
+  function geometry(width, v, t, on) {
+    const s = v.state, W = width, small = W < 460, h = Math.round(Math.min(W * (small ? 1.12 : 0.86), 520)), cx = W * (small ? 0.42 : 0.44), cy = h * 0.5, R = Math.min(W - cx - (small ? 34 : 60), h / 2 - 44), far = Math.hypot(W, h);
+    const at = (deg, r) => [cx + r * Math.cos(deg * RAD), cy - r * Math.sin(deg * RAD)], g = svg(W, h, t('aria')), Phi = s.Phi, rb = v.lo - 1, sb = s.phi0 / RAD - 180, id = 'clip' + Math.round(Math.random() * 1e9);
+    g.append(el('defs', {}, el('clipPath', { id }, el('rect', { x: 0, y: 0, width: W, height: h, rx: 8 }))));
+    const c = el('g', { 'clip-path': `url(#${id})` }); g.append(c);
+    const a = at(Phi, far), b = at(-Phi, far), fa = at(Phi, far), fb = at(-Phi, far);
+    c.append(el('polygon', { points: [[cx, cy], a, [-far, cy - far * Math.sin(Phi * RAD)], [-far, cy + far * Math.sin(Phi * RAD)], b].map(p => p.join()).join(' '), fill: '#e4e8ec' }));
+    // directions that can be chosen; blue where a passive face exists
+    const seg = (d0, d1, color, w) => { const p = at(d0, R), q = at(d1, R); return el('path', { d: `M${p} A${R} ${R} 0 ${d1 - d0 > 180 ? 1 : 0} 0 ${q}`, stroke: color, 'stroke-width': w, fill: 'none' }); };
+    const [r0, r1] = on.range; c.append(seg(r0, r1, LINE, 10));
+    if (v.ring) { let k = null; v.ring.forEach(([d, ok], i) => { if (ok && k === null) k = d; const last = i === v.ring.length - 1; if (k !== null && (!ok || last)) { c.append(seg(Math.max(r0, k - 0.5), Math.min(r1, (ok ? d : d - 1) + 0.5), '#8fbce6', 10)); k = null; } }); }
+    // transition boundaries
+    for (const d of [rb, sb]) { const p = at(d, far); c.append(el('line', { x1: cx, y1: cy, x2: p[0], y2: p[1], stroke: SOFT, 'stroke-width': 1.5, 'stroke-dasharray': '7 6' })); }
+    // faces
+    c.append(el('line', { x1: cx, y1: cy, x2: fa[0], y2: fa[1], stroke: INK, 'stroke-width': 3 }), el('line', { x1: cx, y1: cy, x2: fb[0], y2: fb[1], stroke: v.face ? FACE : SOFT, 'stroke-width': 9 }));
+    // incident wave with three wave fronts
+    const f0 = s.phi0 / RAD, i0 = at(f0, R + 26), i1 = at(f0, 10); c.append(arrow(i0[0], i0[1], i1[0], i1[1], INK, 3));
+    for (const r of [0.62, 0.74, 0.86]) { const p = at(f0, R * r), n = [Math.cos((f0 + 90) * RAD) * 16, -Math.sin((f0 + 90) * RAD) * 16]; c.append(el('line', { x1: p[0] - n[0], y1: p[1] - n[1], x2: p[0] + n[0], y2: p[1] + n[1], stroke: INK, 'stroke-width': 2 })); }
+    // ray
+    const e = at(s.deg, R), q = at(s.deg, R - 22); c.append(arrow(cx, cy, q[0], q[1], v.face ? FACE : SOFT, 5)); c.append(el('circle', { cx, cy, r: 6, fill: INK }));
+    // labels: several places are tried and the freest one is taken, so that no text lies on a line, on the ring or on another text
+    const taken = [], rays = [[f0, R + 26, 6], [Phi, far, 6], [-Phi, far, 6], [s.deg, R, 6], [rb, far, 1], [sb, far, 1]];
+    const place = (str, spots, o = {}, moving = false) => {
+      const size = o['font-size'] || 18, w = str.length * size * (o['font-weight'] ? 0.57 : 0.52), box = ([x, y, an]) => { const x0 = an === 'start' ? x : an === 'end' ? x - w : x - w / 2; return [x0, y - size * 0.85, x0 + w, y + size * 0.3]; };
+      const cost = q => {
+        const [x0, y0, x1, y1] = box(q); let k = 0; if (x0 < 3 || x1 > W - 3 || y0 < 2 || y1 > h - 3) k += 200;
+        for (const [d, len, weight] of rays) if (moving || d !== s.deg) for (let i = 4; i < len; i += 4) { const p = at(d, i); if (p[0] > x0 - 6 && p[0] < x1 + 6 && p[1] > y0 - 3 && p[1] < y1 + 3) k += weight; }
+        for (const [a0, b0, a1, b1] of taken) if (x0 < a1 + 4 && a0 < x1 + 4 && y0 < b1 && b0 < y1) k += 80;
+        for (let d = r0; d <= r1; d += 2) { const p = at(d, R), m = moving ? 6 : 20; if (p[0] > x0 - m && p[0] < x1 + m && p[1] > y0 - m && p[1] < y1 + m) k += moving ? 0.3 : 1; }
+        if (moving) { const p = at(s.deg, R); if (p[0] > x0 - 20 && p[0] < x1 + 20 && p[1] > y0 - 20 && p[1] < y1 + 20) k += 60; } return k;
+      };
+      const [[x, y, an], price] = spots.map((q, i) => [q, cost(q) + i * 0.01]).sort((u, v) => u[1] - v[1])[0]; if (moving && price > 9) return ''; taken.push(box([x, y, an])); return text(x, y, str, { 'text-anchor': an, ...halo, ...o });
+    };
+    const beside = (d, radii, dist) => radii.flatMap(r => [-90, 90].flatMap(sd => dist.map(u => { const p = at(d, r), nx = Math.cos((d + sd) * RAD), ny = -Math.sin((d + sd) * RAD); return [p[0] + u * nx, p[1] + u * ny + 6, nx > 0.35 ? 'start' : nx < -0.35 ? 'end' : 'middle']; })));
+    const inside = Phi <= (small ? 168 : 152), tw = small ? 34 : 172, half = Math.max(0, cx - 10 - tw) * Math.tan((180 - Phi) * RAD), off = Math.max(small ? 20 : 26, half * 0.5), full = !small || !inside, blue = { fill: FACE, 'font-weight': 600 }, out = [1.3, 1.5, 1.15, 1.7, 0.9, 0.7].map(q => q * R);
+    c.append(inside ? place(full ? t('lit') : 'Z\u208A', [[10, cy - off + 6, 'start']]) : place(t('lit'), [...beside(Phi, out, [16, 24]), [10, 24, 'start']]), inside ? place(full ? t('shadow') : 'Z\u208B', [[10, cy + off + 6, 'start']], blue) : place(t('shadow'), [...beside(-Phi, out, [20, 28]), [10, h - 14, 'start']], blue));
+    c.append(place(t('wave'), [...beside(f0, [R + 24, R + 14], [12, 18]), [i0[0] + 10, 20, 'start'], [i0[0] - 10, 20, 'end']]));
+    for (const [d, n] of [[rb, 'rb'], [sb, 'sb']]) c.append(place(t(small ? n + 's' : n), beside(d, [1.25, 1.12, 1.4, 1.55, 1.7, 1.9, 0.85, 0.7, 0.55].map(q => q * R), [12, 20, 28]), { fill: SOFT }));
+    // handle
+    const hand = el('g', { cursor: 'grab', 'aria-hidden': 'true' }, el('circle', { cx: e[0], cy: e[1], r: 30, fill: 'transparent' }), el('circle', { cx: e[0], cy: e[1], r: 17, fill: v.face ? FACE : SOFT, stroke: '#fff', 'stroke-width': 4 })); g.append(hand);
+    const o1 = at(s.deg, R + 30), str = `φₜ = ${String(s.deg).replace('-', '\u2212')}°`;
+    g.append(place(str, [...beside(s.deg, [0.62, 0.5, 0.75, 0.4].map(q => q * R), [18, 26]), [o1[0], o1[1] + 6, Math.cos(s.deg * RAD) < 0 ? 'end' : 'start'], [o1[0], o1[1] + 6, 'middle'], ...beside(s.deg, [0.9, 0.3].map(q => q * R), [18, 26])], { 'font-weight': 700, 'font-size': 20, 'data-role': 'value' }, true));
+    if (on.move) {
+      const go = ev => { const r = g.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width - cx, y = cy - (ev.clientY - r.top) * h / r.height; let d = Math.atan2(y, x) / RAD; if (d < -150) d += 360; on.move(Math.max(r0, Math.min(r1, Math.round(d)))); };
+      g.style.touchAction = 'pan-y'; hand.style.touchAction = 'none'; on.attach(g, hand, go, (x, y) => Math.abs(Math.hypot(x - cx, y - cy) - R) < 34);
+    }
+    return g;
+  }
+
+  /** Path of the tip of the electric field, seen by an observer who faces the arriving ray. ref: common scale. */
+  function ellipse(width, D, color, ref, label) {
+    const h = Math.min(width, 190), g = svg(width, h, label), cx = width / 2, cy = h / 2, k = (h / 2 - 16) / ref, u = [-D[0][0], -D[0][1]], v = D[1];
+    const at = a => [cx + k * (u[0] * Math.cos(a) - u[1] * Math.sin(a)), cy - k * (v[0] * Math.cos(a) - v[1] * Math.sin(a))], p = []; for (let i = 0; i <= 120; i++) p.push(at(2 * Math.PI * i / 120));
+    g.append(el('line', { x1: cx - h / 2 + 6, x2: cx + h / 2 - 6, y1: cy, y2: cy, stroke: LINE }), el('line', { y1: 6, y2: h - 6, x1: cx, x2: cx, stroke: LINE }), el('path', { d: 'M' + p.map(q => q.map(x => x.toFixed(1)).join()).join('L'), fill: 'none', stroke: color, 'stroke-width': 3 }));
+    let best = 0, big = -1; for (let i = 0; i < 120; i++) { const r = Math.hypot(p[i][0] - cx, p[i][1] - cy); if (r > big) { big = r; best = i; } }
+    for (const o of [best + 14, best + 74]) { const a = 2 * Math.PI * o / 120, q = at(a), z = at(a + 0.12), n = Math.atan2(z[1] - q[1], z[0] - q[0]), f = d => `${q[0] - 13 * Math.cos(n + d)},${q[1] - 13 * Math.sin(n + d)}`; g.append(el('polygon', { points: `${q} ${f(0.5)} ${f(-0.5)}`, fill: color })); }
+    return g;
+  }
+  /** Largest electric field on the ellipse, for the common scale. */
+  const size = D => { const s = (D[0][0] ** 2 + D[0][1] ** 2 + D[1][0] ** 2 + D[1][1] ** 2), a = D[0][0] ** 2 - D[0][1] ** 2 + D[1][0] ** 2 - D[1][1] ** 2, b = 2 * (D[0][0] * D[0][1] + D[1][0] * D[1][1]); return Math.sqrt((s + Math.hypot(a, b)) / 2); };
+
+  /** Axial ratio against direction for the two faces. on.pick(direction) is called when the plot is pressed. */
+  function curve(width, v, t, on) {
+    const W = width, h = 290, L = 44, B = 52, T = 34, x0 = v.lo, x1 = v.hi, top = 15, X = d => L + (d - x0) / (x1 - x0) * (W - L - 12), Y = a => T + (1 - Math.min(a, top) / top) * (h - T - B), g = svg(W, h, t('ariaCurve'));
+    for (const a of [0, 5, 10, 15]) g.append(el('line', { x1: L, x2: W - 12, y1: Y(a), y2: Y(a), stroke: a ? '#e6ebef' : SOFT }), text(L - 8, Y(a) + 6, a, { 'text-anchor': 'end', fill: SOFT }));
+    const step = (x1 - x0) / (W < 460 ? 3 : 6), nice = [10, 20, 30, 50].find(n => n >= step) || 50; for (let d = Math.ceil(x0 / nice) * nice; d <= x1; d += nice) g.append(text(X(d), h - B + 24, String(d).replace('-', '\u2212') + '°', { 'text-anchor': 'middle', fill: SOFT }));
+    g.append(text(W - 12, h - 6, t('xaxis'), { 'text-anchor': 'end', fill: SOFT }), text(4, 18, t('yaxis'), { fill: SOFT }));
+    g.append(el('line', { x1: L, x2: W - 12, y1: Y(3), y2: Y(3), stroke: SOFT, 'stroke-dasharray': '3 4' }), el('line', { x1: X(v.state.deg), x2: X(v.state.deg), y1: T, y2: Y(0), stroke: INK, 'stroke-width': 1.5 }));
+    const line = (c, color, dash) => { let d = '', pen = false; for (const [x, a] of c) { if (a > top) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(a).toFixed(1); pen = true; } return el('path', { d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', ...(dash ? { 'stroke-dasharray': dash } : {}) }); };
+    g.append(line(v.metal.curve, METAL, '9 5')); if (v.face) g.append(line(v.face.curve, FACE), el('circle', { cx: X(v.state.deg), cy: Y(v.face.ar), r: 7, fill: FACE, stroke: '#fff', 'stroke-width': 2 }));
+    g.append(text(W - 14, Y(3) - 7, '3 dB', { 'text-anchor': 'end', fill: SOFT, ...halo }));
+    if (on && on.pick) { g.style.cursor = 'pointer'; const deg = ev => { const r = g.getBoundingClientRect(); return x0 + ((ev.clientX - r.left) * W / r.width - L) / (W - L - 12) * (x1 - x0); }; g.addEventListener('click', ev => on.pick(Math.round(deg(ev)))); g.addEventListener('pointermove', ev => { const i = Math.max(0, Math.min(v.metal.curve.length - 1, Math.round((deg(ev) - v.metal.curve[0][0]) / 0.5))); on.read(v.metal.curve[i][0], v.metal.curve[i][1], v.face && v.face.curve[i][1]); }); g.addEventListener('pointerleave', () => on.read(null)); }
+    return g;
+  }
+  const words = {
+    aria: L('Cross section of the corner with the incoming wave and the chosen direction', 'Gelen dalga ve seçilen yönle köşenin kesiti'), wave: L('Incoming wave', 'Gelen dalga'), lit: L('Lit face Z₊', 'Aydınlık yüz Z₊'), shadow: L('Shadowed face Z₋', 'Gölgedeki yüz Z₋'),
+    rb: L('reflection boundary', 'yansıma sınırı'), rbs: 'RB', sbs: 'SB', sb: L('shadow boundary', 'gölge sınırı'), ariaCurve: L('Axial ratio against direction for a metal face and for the calculated face', 'Metal yüz ve hesaplanan yüz için yöne karşı eksen oranı'), xaxis: L('direction', 'yön'), yaxis: L('Axial ratio (dB)', 'Eksen oranı (dB)'),
+  };
+  /** Stored map: direction across, psi upwards, colour = power relative to metal, white = no passive face. */
+  const STOPS = [[176, 206, 236], [74, 141, 204], [8, 44, 88]], shade = q => { const x = Math.max(0, Math.min(1, q)) * 2, i = Math.min(1, Math.floor(x)); return STOPS[i].map((c, j) => Math.round(c + (STOPS[i + 1][j] - c) * (x - i))); };
+  const pictures = {};
+  function picture(m, hand) {
+    if (!pictures[hand]) { const c = document.createElement('canvas'); c.width = m.n; c.height = 180; const x = c.getContext('2d'), d = x.createImageData(m.n, 180); for (let p = 0; p < 180; p++) for (let a = 0; a < m.n; a++) { const v = m.stored(m.first + a, p, hand), i = 4 * ((179 - p) * m.n + a); d.data.set(v === null ? [255, 255, 255, 255] : [...shade((v - m.worst) / (m.best - m.worst)), 255], i); } x.putImageData(d, 0, 0); pictures[hand] = c.toDataURL(); }
+    return pictures[hand];
+  }
+  function map(width, m, hand, state, label, axis, on) {
+    const l = 58, r = 14, t = 10, W = width - l - r, h = Math.min(400, Math.max(270, Math.round(W * 0.66))), g = svg(width, h + t + 64, label), X = d => l + W * (d - m.first + 0.5) / m.n, Y = p => t + h * (1 - (p + 0.5) / 180);
+    g.append(el('image', { x: l, y: t, width: W, height: h, href: picture(m, hand), preserveAspectRatio: 'none', style: 'image-rendering:pixelated' }), el('rect', { x: l, y: t, width: W, height: h, fill: 'none', stroke: '#7b8a97' }));
+    for (const d of [0, 30, 60, 90, 120]) g.append(el('line', { x1: X(d), x2: X(d), y1: t + h, y2: t + h + 6, stroke: '#7b8a97' }), text(X(d), t + h + 25, d + '°', { 'text-anchor': 'middle', fill: SOFT }));
+    for (const p of [0, 45, 90, 135]) g.append(el('line', { x1: l - 6, x2: l, y1: Y(p), y2: Y(p), stroke: '#7b8a97' }), text(l - 10, Y(p) + 6, p + '°', { 'text-anchor': 'end', fill: SOFT }));
+    g.append(text(l + W, t + h + 52, axis, { 'text-anchor': 'end', fill: SOFT }), text(4, t + 16, '\u03C8', { fill: SOFT, 'font-size': 20 }));
+    if (state) g.append(el('circle', { cx: X(state.deg), cy: Y(state.psi), r: 9, fill: 'none', stroke: '#fff', 'stroke-width': 6 }), el('circle', { cx: X(state.deg), cy: Y(state.psi), r: 9, fill: 'none', stroke: METAL, 'stroke-width': 3 }));
+    const find = e => { const b = g.getBoundingClientRect(), a = Math.floor((e.clientX - b.left - l) / W * m.n), p = Math.floor((1 - (e.clientY - b.top - t) / h) * 180); return a < 0 || a >= m.n || p < 0 || p > 179 ? null : [m.first + a, p]; };
+    g.style.cursor = 'crosshair'; g.addEventListener('click', e => { const q = find(e); if (q) on.pick(...q, hand); }); g.addEventListener('pointermove', e => { const q = find(e); if (q) on.read(...q, hand); else on.leave(); }); g.addEventListener('pointerleave', () => on.leave());
+    return g;
+  }
+  const scale = (m, w) => { const g = svg(w, 50, ''), id = 'grad', stops = [0, 0.25, 0.5, 0.75, 1].map(q => el('stop', { offset: q, 'stop-color': `rgb(${shade(1 - q)})` })); g.append(el('defs', {}, el('linearGradient', { id }, ...stops)), el('rect', { x: 30, y: 2, width: w - 60, height: 18, fill: `url(#${id})`, stroke: '#7b8a97' })); for (let q = 0; q <= 4; q++) g.append(text(30 + (w - 60) * q / 4, 42, q === 0 ? '\u2265 0' : (q === 4 ? '\u2264 ' : '') + '\u2212' + 5 * q, { 'text-anchor': 'middle', fill: SOFT })); return g; };
+  return { map, scale, geometry, ellipse, size, curve, words, FACE, METAL };
+})();
+
+/* iskelet.js  (common, the same for every paper)  Buttons, language, answer, "Check the paper", printing and CSV.
+   Uses the objects Makale (texts, choices, answer, printed values) and Cizim (drawings). */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id), M = Makale; let lang = 'en', state = { ...M.start }, view = null, spoiled = null, results = null;
+  const T = x => x === null || x === undefined ? '' : typeof x === 'object' ? x[lang] : String(x), tag = (name, cls, txt) => { const e = document.createElement(name); if (cls) e.className = cls; if (txt !== undefined) put(e, T(txt)); return e; };
+  /** Writes a text; the signs in Z\u208B and Z\u208A become readable subscripts, and "x = 1" is not broken over two lines. */
+  function put(e, s) { e.replaceChildren(...String(s).replace(/ (=|<) /g, '\u00a0$1\u00a0').split(/([\u208A\u208B])/).filter(Boolean).map(q => { if (!/^[\u208A\u208B]$/.test(q)) return document.createTextNode(q); const u = document.createElement('sub'); u.textContent = q === '\u208A' ? '+' : '\u2212'; return u; })); }
+  const W = {
+    skip: L('Go to the answer', 'Sonuca git'), lang: L('Türkçe', 'English'), check: L('Check the paper', 'Makaleyi denetle'), save: L('Save this result', 'Bu sonucu kaydet'), answer: L('Answer', 'Sonuç'),
+    broken: L('This browser does not calculate correctly. Please open the page in another browser.', 'Bu tarayıcı doğru hesaplamıyor. Lütfen sayfayı başka bir tarayıcıda açın.'),
+    turn: L('How the electric field turns', 'Elektrik alan nasıl dönüyor'), turnHelp: L('The path of the tip of the electric field, seen by an observer who faces the arriving ray. Both drawings have the same scale.', 'Gelen ışına bakan bir gözlemcinin gördüğü, elektrik alanın ucunun çizdiği yol. İki çizim aynı ölçektedir.'),
+    metal: L('Metal face', 'Metal yüz'), face: L('Calculated face', 'Hesaplanan yüz'), curve: L('Axial ratio in all directions', 'Bütün yönlerde eksen oranı'), curveHelp: L('Press on the curve to choose a direction there.', 'Bir yön seçmek için eğrinin üstüne basın.'),
+    checkTitle: L('Check the printed numbers', 'Basılı sayıları denetle'), spoil: L('Test the check with a wrong number', 'Denetimi yanlış bir sayıyla sına'), unspoil: L('Put the correct number back', 'Doğru sayıyı geri koy'),
+    busy: L('Calculating the other directions', 'Öbür yönler hesaplanıyor'), print: L('Print one page, or save as PDF', 'Tek sayfa yazdır ya da PDF olarak kaydet'), printHelp: L('In the window that opens, choose a printer or “Save as PDF”.', 'Açılan pencerede yazıcıyı ya da “PDF olarak kaydet” seçeneğini seçin.'), csv: L('Save the table (CSV)', 'Tabloyu kaydet (CSV)'), csvHelp: L('The file opens in Excel.', 'Dosya Excel’de açılır.'), close: L('Close', 'Kapat'),
+    now: L('now', 'şimdi'), diff: L('difference', 'fark'), row: L('Case', 'Durum'), showRow: L('Show this case', 'Bu durumu göster'), wrong: L('Changed on purpose. The letter prints', 'Bilerek değiştirildi. Makaledeki sayı'),
+    minus: L('one less', 'bir azalt'), plus: L('one more', 'bir artır'), number: L('Please enter a number between', 'Lütfen şu aralıkta bir sayı girin'), none: L('none', 'yok'),
+  };
+  const channel = new MessageChannel(), waiting = []; channel.port1.onmessage = () => waiting.shift()(); const breathe = () => new Promise(r => { waiting.push(r); channel.port2.postMessage(0); });      // lets the page redraw, also in a background tab
+
+  // ---------------------------------------------------------------- the three steps
+  const refresh = []; let drawing = null, dragging = false;
+  const lives = [];
+  function buildSteps() {
+    stopPlay(); refresh.length = 0; lives.length = 0; $('steps').replaceChildren(...M.steps.map((s, i) => { const box = tag('div', 'step'), h = tag('h2'); h.append(tag('span', 'num', i + 1), tag('span', '', s.title)); box.append(h, ...s.controls.map(control)); return box; }));
+  }
+  function control(c) {
+    const box = tag('div', 'control'); if (c.label) { const l = tag('p', 'label', c.label); l.id = 'l_' + c.key; box.append(l); }
+    if (c.type === 'buttons') {
+      const g = tag('div', 'options'); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'l_' + c.key);
+      const b = c.options.map(o => { const e = tag('button', '', o.label); e.type = 'button'; if (o.sub) e.append(tag('small', '', o.sub)); e.onclick = () => set({ [c.key]: o.v }); g.append(e); return [e, o.v]; }); box.append(g);
+      refresh.push(() => b.forEach(([e, v]) => e.setAttribute('aria-pressed', state[c.key] === v)));
+    } else if (c.type === 'stepper') {
+      const g = tag('div', 'stepper'), out = tag('output'), mk = (sign, s, w) => { const e = tag('button', 'pm', s); e.type = 'button'; e.setAttribute('aria-label', T(c.label) + ', ' + T(w)); hold(e, () => move(sign)); return e; }, move = d => { const [a, b] = c.range(state), v = Math.max(a, Math.min(b, state[c.key] + d)); if (v !== state[c.key]) set({ ...c.patch, [c.key]: v }); };
+      const m = mk(-1, '\u2212', W.minus), p = mk(1, '+', W.plus); g.append(m, out, p); let x = null; if (c.extra) { x = tag('button', '', c.extra.label); x.type = 'button'; x.onclick = () => set({ [c.extra.key]: !state[c.extra.key] }); g.append(x); }
+      g.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); move(d); } }); box.append(g);
+      refresh.push(() => { out.textContent = c.fmt(state); const [a, b] = c.range(state); m.disabled = state[c.key] <= a; p.disabled = state[c.key] >= b; if (x) x.setAttribute('aria-pressed', !!state[c.extra.key]); });
+      if (c.play) box.append(player(c));
+    } else if (c.type === 'drawing') { drawing = tag('div'); box.append(drawing); if (c.help) box.prepend(tag('p', 'help', c.help)); if (c.note) box.append(tag('p', 'help narrow', c.note)); return box; }
+    else if (c.type === 'form') {
+      const d = tag('details'), f = tag('form'), err = tag('p', 'error'); err.setAttribute('role', 'alert'); d.append(tag('summary', '', c.summary), f);
+      const inputs = c.fields.map(q => { const r = tag('label', 'field'), i = tag('input'); i.type = 'text'; i.inputMode = 'decimal'; r.append(tag('span', '', q.label), i); f.append(r); refresh.push(() => { if (document.activeElement !== i) i.value = q.get(state); r.classList.remove('wrong'); }); return [q, i, r]; });
+      const b = tag('button', 'big', c.button); b.type = 'submit'; f.append(b, err); f.noValidate = true;
+      f.onsubmit = e => { e.preventDefault(); err.textContent = ''; const v = {}; for (const [q, i, r] of inputs) { const x = Number(i.value.trim().replace(',', '.').replace('\u2212', '-')); const bad = i.value.trim() === '' || !(x >= q.min && x <= q.max); r.classList.toggle('wrong', bad); if (bad) { err.textContent = `${T(q.label)}: ${T(W.number)} ${q.min} – ${q.max}`; i.focus(); return; } v[q.id] = x; } const o = c.apply(v); if (o.error) { err.textContent = T(o.error); return; } set(o.patch); };
+      box.append(d);
+    }
+    if (c.help) box.append(tag('p', 'help', c.help)); return box;
+  }
+  /** Play: the value runs to the end of its range in equal steps. Every other choice of the reader stops it. */
+  const pace = { step: 2, delay: 450 }; let playing = null;
+  function stopPlay() { if (!playing) return; const q = playing; playing = null; clearTimeout(q.t); q.paint(); }
+  function player(c) {
+    const box = tag('div', 'player'), b = tag('button', 'play'), mine = () => playing && playing.key === c.key; b.type = 'button';
+    const paint = () => { b.textContent = mine() ? '\u275A\u275A ' + T(L('Pause', 'Duraklat')) : '\u25B6 ' + T(L('Play', 'Oynat')); b.setAttribute('aria-pressed', !!mine()); };
+    const tick = () => { if (!mine()) return; const e = c.range(state)[1]; if (state[c.key] >= e) return stopPlay(); set({ ...c.patch, [c.key]: Math.min(e, state[c.key] + pace.step) }, true); playing.t = setTimeout(tick, pace.delay); };
+    b.onclick = () => { if (mine()) return stopPlay(); stopPlay(); const [a, e] = c.range(state); playing = { key: c.key, paint, t: 0 }; paint(); if (state[c.key] >= e) set({ ...c.patch, [c.key]: a }, true); playing.t = setTimeout(tick, pace.delay); };
+    const group = (name, key, list) => { const g = tag('div', 'pace'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', T(name)); g.append(tag('span', '', name)); for (const [v, l] of list) { const e = tag('button', '', l); e.type = 'button'; e.onclick = () => { pace[key] = v; refresh.forEach(f => f()); }; refresh.push(() => e.setAttribute('aria-pressed', pace[key] === v)); g.append(e); } return g; };
+    const row = tag('div', 'row'); row.append(b, group(L('Step', 'Adım'), 'step', [[1, '1°'], [2, '2°'], [5, '5°'], [10, '10°']]), group(L('Speed', 'Hız'), 'delay', [[1000, L('slow', 'yavaş')], [450, L('normal', 'normal')], [180, L('fast', 'hızlı')]]));
+    const live = tag('p', 'live'); lives.push(live); refresh.push(paint); box.append(row, live); return box;
+  }
+  /** One step per press, repeated while the button is held. */
+  function hold(e, f) { let t; const stop = () => { clearTimeout(t); t = null; }; e.addEventListener('pointerdown', ev => { if (ev.button) return; const go = () => { if (e.disabled) return stop(); f(); t = setTimeout(go, 90); }; f(); t = setTimeout(go, 500); }); for (const n of ['pointerup', 'pointerleave', 'pointercancel']) e.addEventListener(n, stop); e.addEventListener('click', ev => { if (ev.detail === 0) f(); }); }
+
+  // ---------------------------------------------------------------- answer
+  let run = 0, frame = 0, timer = 0;
+  function set(patch, own) {
+    if (!own) stopPlay();
+    state = { ...state, ...patch }; for (const s of M.steps) for (const c of s.controls) if (c.type === 'stepper') { const [a, b] = c.range(state); state[c.key] = Math.max(a, Math.min(b, state[c.key])); }
+    refresh.forEach(f => f()); if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
+  }
+  async function update() {
+    const me = ++run; clearTimeout(timer);
+    try {
+      if (!M.prepared(state)) {
+        const first = !view; if (first) { view = M.answer(state); show(); } else $('answer').classList.add('stale');
+        $('busy').hidden = false; await M.prepare(state, async q => { $('busy').textContent = `${T(W.busy)}: ${Math.round(100 * q)}%`; await breathe(); }); $('busy').hidden = true; if (me !== run) return;
+      }
+      $('busy').hidden = true; view = M.answer(state);
+    } catch (e) { if (me !== run) return; $('busy').hidden = true; view = { ...M.failure(), state }; }
+    if (view.patch && Object.keys(view.patch).length) { Object.assign(state, view.patch); refresh.forEach(f => f()); }
+    show(); if (view.confirm) timer = setTimeout(confirm, 350);
+  }
+  function confirm() { if (!view.confirm) return; const c = view.confirm(); if (!c.ok) { view = { ...M.failure(), state }; show(); } else { view.confirmed = c.text; $('confirm').textContent = '\u2713 ' + T(c.text); } count(); }
+  const count = () => { $('counter').textContent = T(L(`Solutions of the equation calculated since the page was opened: ${M.count().toLocaleString('en-US')}`, `Sayfa açıldığından beri denklemin hesaplanan çözüm sayısı: ${M.count().toLocaleString('en-US')}`)); };
+  const words = k => T(Cizim.words[k]);
+  function draw() {
+    if (!drawing || !view.metal) { return; }
+    const w = drawing.clientWidth; if (!w) return; const c = M.steps.flatMap(s => s.controls).find(c => c.type === 'stepper');
+    drawing.replaceChildren(Cizim.geometry(w, view, words, { range: c.range(state), move: d => { if (d !== state[c.key]) set({ [c.key]: d }); }, attach }));
+    $('curve').replaceChildren(Cizim.curve($('curve').clientWidth, view, words, { pick: d => { const [a, b] = c.range(state); set({ [c.key]: Math.max(a, Math.min(b, d)) }); }, read: (d, m, f) => { $('readout').textContent = d === null ? T(W.curveHelp) : `${M.fix(d, 1)}°: ${T(W.metal)} ${m.toFixed(2)} dB` + (f === undefined ? '' : `, ${T(W.face)} ${f.toFixed(2)} dB`); } }));
+  }
+  // The drawing is replaced while it is dragged, so the movement is followed on the window.
+  let follow = null; addEventListener('pointermove', e => { if (follow) { e.preventDefault(); follow(e); } }, { passive: false }); addEventListener('touchmove', e => { if (follow) e.preventDefault(); }, { passive: false }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { follow = null; });
+  function attach(svg, handle, go, near) { if (follow) follow = go; svg.addEventListener('pointerdown', e => { const r = svg.getBoundingClientRect(); if (handle.contains(e.target) || near(e.clientX - r.left, e.clientY - r.top)) { follow = go; if (e.target.releasePointerCapture && e.target.hasPointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId); go(e); } }); svg.addEventListener('touchstart', e => { if (follow || handle.contains(e.target)) e.preventDefault(); }, { passive: false }); }
+  function cards() { return (view.cards || []).map(c => { const e = tag('div', 'card' + (c.wide ? ' wide' : '')); e.append(tag('p', 'label', c.label), tag('p', 'value', c.value)); if (c.sub) e.append(tag('p', 'sub', c.sub)); if (c.help) e.append(tag('p', 'help', c.help)); return e; }); }
+  function ellipses(w) { const ref = Math.max(Cizim.size(view.metal.D), view.face ? Cizim.size(view.face.D) : 0), mk = (D, color, name, ar) => { const f = tag('figure'); f.append(Cizim.ellipse(w, D, color, ref, T(name)), tag('figcaption', '', `${T(name)}, ${ar < 0.01 ? '0.00' : ar.toFixed(2)} dB`)); return f; }; return [mk(view.metal.D, Cizim.METAL, W.metal, view.metal.ar), ...(view.face ? [mk(view.face.D, Cizim.FACE, W.face, view.face.ar)] : [])]; }
+  function show() {
+    const a = $('answer'); a.className = view.status; put($('sentence'), T(view.sentence)); put($('note'), T(view.note)); $('confirm').textContent = view.confirmed ? '\u2713 ' + T(view.confirmed) : '';
+    $('actions').replaceChildren(...(view.actions || []).map(x => { const b = tag('button', '', x.label); b.type = 'button'; b.onclick = () => set(x.patch); return b; })); $('cards').replaceChildren(...cards()); $('goSave').disabled = !view.metal;
+    lives.forEach(e => { e.className = 'live ' + view.status; put(e, T(M.live(view))); });
+    $('strip').className = view.status; put($('strip'), T(view.short || view.sentence));
+    $('ellipses').replaceChildren(...(view.metal ? ellipses(Math.max(120, ($('ellipses').clientWidth - 12) / 2)) : [])); const lg = (c, n, d) => { const s = tag('span'), i = tag('i', d ? 'dash' : ''); i.style.borderColor = c; s.append(i, tag('span', '', n)); return s; };
+    $('legend').replaceChildren(...(view.face ? [lg(Cizim.FACE, W.face)] : []), lg(Cizim.METAL, W.metal, true)); if (!view.metal) $('curve').replaceChildren(); draw(); drawMap(); count();
+  }
+
+  // ---------------------------------------------------------------- the stored map; every point that is pressed is solved again
+  const say = (d, p, h) => `${M.fix(d, 0)}°, ψ = ${p}°, ${T(M.map.name(h)).toLowerCase()}`, dBs = v => M.fix(v, 2) + ' dB'; let mapSum = null, testing = false;
+  function drawMap() {
+    if (!M.map) return; const m = M.map, w = $('maps').clientWidth, two = w >= 760, s = view && view.state && m.here(view.state) ? view.state : null, help = T(L('Move over the map to read a stored result. Press to calculate the point.', 'Saklı sonucu okumak için haritanın üzerinde gezinin. Noktayı hesaplatmak için basın.'));
+    const on = { pick: (d, p, h) => set(m.patch(d, p, h)), leave: () => { $('mapRead').textContent = help; }, read: (d, p, h) => { const v = m.stored(d, p, h); $('mapRead').textContent = `${T(L('Stored', 'Saklı'))}: ${say(d, p, h)}: ` + (v === null ? T(L('no passive face', 'pasif yüz yok')) : `${T(L('power', 'güç'))} ${dBs(v)}`); } };
+    $('maps').replaceChildren(...m.hands.map(h => { const f = tag('figure'); f.append(tag('figcaption', '', m.name(h)), Cizim.map(two ? (w - 28) / 2 : w, m, h, s && s.hand === h ? s : null, T(m.name(h)), T(L('direction', 'yön')), on)); return f; }));
+    if (!$('mapRead').textContent) on.leave();
+    const now = $('mapNow'); now.className = ''; if (!s || !m.ready() || s.deg % 1) { now.textContent = ''; return; }
+    const a = m.stored(s.deg, s.psi, s.hand), b = m.solve(s.deg, s.psi, s.hand), ok = same(a, b), f = v => v === null ? T(L('no passive face', 'pasif yüz yok')) : dBs(v);
+    now.className = b === undefined ? '' : ok ? 'good' : 'bad'; now.textContent = b === undefined ? `${say(s.deg, s.psi, s.hand)}: ${T(L('too close to the limit, the page gives no number here.', 'sınıra çok yakın, sayfa burada sayı vermiyor.'))}` : `${ok ? '\u2713' : '\u2717'} ${say(s.deg, s.psi, s.hand)}. ${T(L('Calculated now', 'Şimdi hesaplanan'))}: ${f(b)}. ${T(L('Stored', 'Saklı'))}: ${f(a)}.`;
+  }
+  const same = (a, b) => a === null || b === null ? a === b : Math.abs(a - b) < 0.0051;
+  function mapWords() {
+    if (!M.map) return; for (const k in M.map.texts) $(k).textContent = T(M.map.texts[k]); $('mapRead').textContent = ''; const k = tag('div', 'key'); k.append(tag('span', '', L('Power relative to a metal face (dB)', 'Metal yüze göre güç (dB)')), Cizim.scale(M.map, 280)); const n = tag('span', 'blank'); n.append(tag('i'), tag('span', '', L('no passive face', 'pasif yüz yok'))); k.append(n); $('mapKey').replaceChildren(k); mapSaid();
+  }
+  function mapSaid() { const q = mapSum; $('mapSum').className = !q || !q.end ? '' : q.bad ? 'bad' : 'good'; $('mapSum').textContent = !q ? '' : !q.end ? `${q.n} / ${q.all}` : T(L(`${q.n - q.near} of ${q.all} points were calculated again, ${q.face} with a passive face and ${q.none} without. ${q.bad ? q.bad + ' differ from the stored map.' : 'All of them agree with the stored map.'}`, `${q.all} noktanın ${q.n - q.near} tanesi yeniden hesaplandı: ${q.face} noktada pasif yüz var, ${q.none} noktada yok. ${q.bad ? q.bad + ' tanesi saklı haritadan farklı.' : 'Hepsi saklı haritayla aynı.'}`)) + (q.near ? ' ' + T(L(`${q.near} too close to the limit, no number given.`, `${q.near} nokta sınıra çok yakın, sayı verilmedi.`)) : ''); }
+  /** Random points of the whole map, solved now. alter(v) lets a test spoil the result on purpose. */
+  async function testMap(all = 500, alter = v => v) {
+    if (testing) return; testing = true; const m = M.map, q = mapSum = { n: 0, all, face: 0, none: 0, near: 0, bad: 0, end: false }; stopPlay(); $('mapTest').disabled = true; mapSaid(); await breathe(); await m.prepare(breathe);
+    for (; q.n < all; q.n++) { const d = m.first + Math.floor(Math.random() * m.n), p = Math.floor(Math.random() * 180), h = m.hands[Math.floor(Math.random() * m.hands.length)], b = alter(m.solve(d, p, h)), a = m.stored(d, p, h); if (b === undefined) q.near++; else { b === null ? q.none++ : q.face++; if (!same(a, b)) q.bad++; } if (q.n % 20 === 19) { mapSaid(); await breathe(); } }
+    q.end = true; testing = false; $('mapTest').disabled = false; mapSaid(); count(); return q;
+  }
+
+  // ---------------------------------------------------------------- check of the printed values
+  const digits = s => (s.split('.')[1] || '').length, num = s => Number(s.replace('\u2212', '-'));
+  /** A number agrees if it rounds to the printed digits, a limit if the value is below it, a word if it is the same word. */
+  function compare(printed, value) {
+    if (typeof value === 'string') return { ok: value === printed, now: value };
+    const lim = printed.startsWith('<'); if (!Number.isFinite(value)) return { ok: false, now: '?' };
+    if (lim) return { ok: value < num(printed.slice(1)), now: value < 1e-3 ? value.toExponential(2) : value.toFixed(3) };
+    const d = digits(printed), diff = value - num(printed); return { ok: Math.abs(diff) <= 0.5 * 10 ** -d + 1e-9, now: M.fix(value, d + 2), diff: Math.abs(diff) < 1e-7 ? '0' : Math.abs(diff).toFixed(d + 2) };
+  }
+  const word = s => s === 'none' ? T(W.none) : lang === 'tr' ? s.replace(/(-?\d+) to (-?\d+)/g, '$1 ile $2').replace(', not', ', hariç').replace(/-/g, '\u2212') : s.replace(/-(\d)/g, '\u2212$1');
+  const shown = s => /[a-z]/.test(s) && !/^<|e-/.test(s) ? word(s) : s.replace(/^-/, '\u2212');
+  const all = () => M.checks.flatMap((c, i) => c.rows.map((r, j) => [i, j, r])), printedOf = (i, j, r) => r.values.map((x, k) => spoiled && spoiled.i === i && spoiled.j === j && spoiled.k === k ? spoiled.text : x[1]);
+  async function check(only) {
+    $('runCheck').disabled = $('spoil').disabled = true; $('progress').hidden = false; const list = only || all(), t0 = performance.now(), n0 = M.count(); if (!only) results = {}; $('summary').className = ''; if (!only) $('tables').replaceChildren(...M.checks.map(table));
+    for (const [n, [i, j, r]] of list.entries()) {
+      const p = printedOf(i, j, r), set = q => { $('progressBar').style.width = 100 * (n + q) / list.length + '%'; }; set(0); $('summary').textContent = `${n + 1} / ${list.length}`; await breathe(); await new Promise(requestAnimationFrame);
+      let v; try { v = await r.run(p, async q => { if (q) set(0.8 * q); await breathe(); }); } catch (e) { v = p.map(() => NaN); }
+      results[i + '.' + j] = v; fill(i, j, r);
+    }
+    $('progress').hidden = true; $('runCheck').disabled = $('spoil').disabled = false; $('spoil').hidden = false; if (!only) Object.assign(results, { time: (performance.now() - t0) / 1000, solutions: M.count() - n0 }); summary(); count();
+  }
+  function summary() {
+    let n = 0, bad = 0; for (const [i, j, r] of all()) { const v = results[i + '.' + j]; if (v) printedOf(i, j, r).forEach((p, k) => { n++; if (!compare(p, v[k]).ok) bad++; }); } const s = $('summary'); s.className = bad ? 'bad' : 'good';
+    s.textContent = bad ? '\u2717 ' + T(L(`${bad} of ${n} printed values ${bad === 1 ? 'does' : 'do'} not agree with the calculation.`, `${n} basılı değerin ${bad} tanesi hesapla uyuşmuyor.`)) : '\u2713 ' + T(L(`All ${n} printed values agree. Your browser solved the equation ${results.solutions.toLocaleString('en-US')} times in ${results.time.toFixed(0)} seconds.`, `${n} basılı değerin hepsi tutuyor. Tarayıcınız denklemi ${results.time.toFixed(0)} saniyede ${results.solutions.toLocaleString('en-US')} kez çözdü.`)); $('spoil').textContent = T(spoiled ? W.unspoil : W.spoil);
+  }
+  function table(c, i) {
+    const box = tag('div'), sc = tag('div', 'scroll'), tb = tag('table'), hd = tag('tr'), same = c.rows.every(r => r.values.length === c.rows[0].values.length); box.append(tag('h3', '', c.title)); if (c.note) box.append(tag('p', 'help', c.note));
+    if (same && c.rows.length > 1) { hd.append(tag('th', '', W.row), ...c.rows[0].values.map(v => tag('th', '', v[0]))); const h = tag('thead'); h.append(hd); tb.append(h); } const body = tag('tbody'); c.rows.forEach((r, j) => { const tr = tag('tr'); tr.id = `r${i}_${j}`; tr.dataset.own = same && c.rows.length > 1 ? '' : 1; body.append(tr); }); tb.append(body); sc.append(tb); box.append(sc); queueMicrotask(() => c.rows.forEach((r, j) => fill(i, j, r))); return box;
+  }
+  function fill(i, j, r) {
+    const tr = $(`r${i}_${j}`); if (!tr) return; const v = results && results[i + '.' + j], p = printedOf(i, j, r), th = tag('th', '', r.name); if (r.show) { const b = tag('button', 'link', W.showRow); b.type = 'button'; b.onclick = () => { set(r.show); $('answer').scrollIntoView({ block: 'start' }); $('answer').focus({ preventScroll: true }); }; th.append(document.createElement('br'), b); }
+    tr.replaceChildren(th, ...r.values.map((x, k) => { const td = tag('td'), c = v && compare(p[k], v[k]), text = typeof (v && v[k]) === 'string'; td.dataset.label = T(x[0]); if (tr.dataset.own) td.append(tag('span', '', x[0]));
+      td.append(tag('b', '', shown(p[k]))); if (c) { td.append(' ', tag('span', 'mark ' + (c.ok ? 'ok' : 'no'), c.ok ? '\u2713' : '\u2717')); if (!c.ok) td.classList.add('no'); td.append(tag('span', '', `${T(W.now)} ${text ? word(c.now) : c.now}`)); if (c.diff) td.append(tag('span', '', `${T(W.diff)} ${c.diff}`)); } if (p[k] !== x[1]) td.append(tag('span', 'no', `${T(W.wrong)} ${shown(x[1])}.`)); return td; }));
+  }
+  /** Changes one printed number so that the reader sees that the check can fail. */
+  function spoil() {
+    if (spoiled) { const { i, j } = spoiled; spoiled = null; check([[i, j, M.checks[i].rows[j]]]); return; }
+    const c = all().filter(([, , r]) => r.values.some(v => /^-?\d+\.\d\d$/.test(v[1]))), [i, j, r] = c[Math.floor(Math.random() * c.length)], ks = r.values.map((v, k) => k).filter(k => /^-?\d+\.\d\d$/.test(r.values[k][1])), k = ks[Math.floor(Math.random() * ks.length)];
+    spoiled = { i, j, k, text: (Number(r.values[k][1]) + 0.1).toFixed(2) }; check([[i, j, r]]).then(() => $(`r${i}_${j}`).scrollIntoView({ block: 'center' }));
+  }
+
+  // ---------------------------------------------------------------- printing and CSV
+  function sheet() {
+    const s = $('sheet'), tb = tag('table'), row = (a, b) => { const r = tag('tr'); r.append(tag('td', '', a), tag('td', '', b)); return r; }; const body = tag('tbody'); body.append(...M.describe(view.state).map(x => row(...x)), ...(view.cards || []).map(c => row(c.label, T(c.value) + (c.sub ? ` (${T(c.sub)})` : '')))); tb.append(body);
+    const pics = tag('div', 'pics'), l = tag('div'), e = tag('div'); l.append(Cizim.geometry(330, view, words, { range: M.steps.flatMap(q => q.controls).find(c => c.type === 'stepper').range(state) })); const g = tag('div', 'pics'); g.append(...ellipses(150)); e.append(tag('h2', '', W.turn), g); const nt = M.steps.flatMap(q => q.controls).find(c => c.type === 'drawing'); if (nt && nt.note) l.append(tag('p', '', nt.note)); pics.append(l, e);
+    s.replaceChildren(tag('h1', '', M.texts.title), tag('p', '', `${T(M.texts.author)} · ${new Date().toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' })}`), tag('h2', '', view.sentence), tb, pics, tag('h2', '', W.curve), Cizim.curve(640, view, words), (() => { const l = $('legend').cloneNode(true); l.id = ''; l.className = 'keys'; return l; })(), ...(view.confirmed ? [tag('p', '', view.confirmed)] : []), tag('p', '', M.texts.footer));
+  }
+  const csvText = () => '\ufeff' + M.csv(view).map(r => r.map(x => /[",\n]/.test(x) ? `"${String(x).replace(/"/g, '""')}"` : x).join(',')).join('\r\n');
+  function saveCsv() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csvText()], { type: 'text/csv;charset=utf-8' })); a.download = `${M.texts.file}_${state.deg}deg.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+
+  // ---------------------------------------------------------------- language and start
+  function language(l) {
+    lang = l; document.documentElement.lang = l; document.title = T(M.texts.title); document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(W[e.dataset.t]); }); $('lang').textContent = T(W.lang); $('lang').lang = l === 'en' ? 'tr' : 'en';
+    for (const k of ['kicker', 'title', 'author', 'intro', 'footer', 'checkIntro']) $(k).textContent = T(M.texts[k]); mapWords(); buildSteps(); refresh.forEach(f => f()); if (view) show(); if (results) { $('tables').replaceChildren(...M.checks.map(table)); if (results.time) summary(); }
+  }
+  $('lang').onclick = () => language(lang === 'en' ? 'tr' : 'en'); $('goCheck').onclick = () => { $('check').scrollIntoView({ block: 'start' }); $('check').focus({ preventScroll: true }); if (!results) check(); }; $('runCheck').onclick = () => { spoiled = null; check(); }; $('spoil').onclick = spoil;
+  if (M.map) { $('mapGo').onclick = () => { $('map').scrollIntoView({ block: 'start' }); $('map').focus({ preventScroll: true }); }; $('mapTest').onclick = () => testMap(); $('mapSee').onclick = () => $('steps').scrollIntoView({ block: 'start' }); } else { $('map').hidden = true; $('mapGo').hidden = true; }
+  $('goSave').onclick = () => $('saveBox').showModal(); $('closeSave').onclick = () => $('saveBox').close(); $('doCsv').onclick = saveCsv; $('doPrint').onclick = () => { $('saveBox').close(); sheet(); setTimeout(() => print(), 50); }; addEventListener('beforeprint', () => { if (view && view.metal) sheet(); });
+  $('strip').onclick = () => $('answer').scrollIntoView({ block: 'start' }); const seen = new Map(); new IntersectionObserver(l => { for (const e of l) seen.set(e.target, e.isIntersecting); $('strip').hidden = !seen.get($('steps')) || seen.get($('answer')); }).observe($('steps')); const watch = new IntersectionObserver(l => { seen.set($('answer'), l[l.length - 1].isIntersecting); $('strip').hidden = !seen.get($('steps')) || seen.get($('answer')); }, { rootMargin: '0px 0px -30% 0px' }); watch.observe($('answer'));
+  let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (view) show(); } });
+  language('en'); let good = false; try { good = M.selfTest(); } catch (e) { /* shown below */ } if (good) update(); else $('broken').hidden = false;
+  window.Sayfa = { testMap, set, get state() { return state; }, get view() { return view; }, check, get results() { return results; }, spoil, sheet, csvText, language };      // for tests
+})();
+</script>
+</body>
+</html>
